@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Операциялық жүйелер — 1 және 2 модуль (215 сұрақ)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FFFFFF;
+      color: #111827;
+    }
+    .fade-in {
+      animation: fadeIn 0.18s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-white text-[#111827] min-h-screen antialiased selection:bg-[#2563EB] selection:text-white">
+
+  <!-- Fixed Pure White Top Navigation Bar -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-white border-b border-[#E5E7EB]">
+    <div class="max-w-[860px] mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-14 gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-[#2563EB] flex items-center justify-center text-white shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+            </svg>
+          </div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-[#111827] truncate">
+            Операциялық жүйелер — 1 және 2 модуль
+          </h1>
+        </div>
+        <span class="text-xs font-medium text-[#4B5563] hidden md:inline shrink-0">
+          215 сұрақ • Пернетақта: 1–8, Enter, ←/→
+        </span>
+      </div>
+
+      <!-- 4 Main Navigation Tabs -->
+      <nav class="flex items-center gap-1 pb-2 overflow-x-auto no-scrollbar" aria-label="Негізгі бөлімдер">
+        <button data-tab="practice" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" />
+          </svg>
+          <span>Дайындық</span>
+        </button>
+
+        <button data-tab="exam" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Емтихан</span>
+        </button>
+
+        <button data-tab="mistakes" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+          </svg>
+          <span>Қатемен жұмыс</span>
+          <span id="mistakesNavBadge" class="hidden ml-0.5 px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-[#DC2626] text-white leading-none">0</span>
+        </button>
+
+        <button data-tab="bank" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+          </svg>
+          <span>Сұрақтар базасы</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-[860px] mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-16">
+    <div id="appRoot" class="fade-in"></div>
+  </main>
+
+  <!-- Pure White Confirmation Modal -->
+  <div id="modalOverlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/25 p-4">
+    <div class="bg-white border border-[#E5E7EB] rounded-2xl max-w-md w-full p-6 shadow-xl fade-in">
+      <h3 id="modalTitle" class="text-lg font-bold text-[#111827] mb-2"></h3>
+      <p id="modalMessage" class="text-sm text-[#4B5563] mb-6 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button id="modalCancelBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-[#111827] bg-white border border-[#E5E7EB] hover:bg-gray-50 transition-colors">
+          Бас тарту
+        </button>
+        <button id="modalConfirmBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-[#2563EB] hover:bg-blue-700 transition-colors">
+          Растау
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#E5E7EB] text-[#111827] text-sm font-semibold shadow-lg">
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE 168-QUESTION DATASET (Module 1: 75 + Module 2: 93)
+    // =========================================================================
+    const RAW_QUESTIONS = [{"module": 1, "type": 1, "q": "What is an operating system?", "correct": ["A system that manages a computer's hardware resources"], "wrong": ["A game application", "A sound recorder", "A video camera", "A paper printer"], "id": 1}, {"module": 1, "type": 1, "q": "How would you have to operate a computer without an operating system?", "correct": ["Using machine code"], "wrong": ["In Kazakh", "Without drivers", "Only through a graphical interface", "Voice control"], "id": 2}, {"module": 1, "type": 1, "q": "Which word, meaning “foundation” when translated from English, appears in the names of all later versions of the OS/2 operating system?", "correct": ["Warp"], "wrong": ["NT/2000/XP", "IBM", "os/2", "DOS"], "id": 3}, {"module": 1, "type": 1, "q": "Identify the operating system that used segmentation to organize virtual memory.", "correct": ["os/2"], "wrong": ["NT/2000/XP", "Warp", "IBM", "DOS"], "id": 4}, {"module": 1, "type": 1, "q": "What category of software does an operating system belong to?", "correct": ["System software"], "wrong": ["Application software", "Utility software", "Gaming software", "Antivirus software"], "id": 5}, {"module": 1, "type": 1, "q": "What is the main role of an operating system?", "correct": ["An intermediary between the user and the computer"], "wrong": ["Playing music", "Detecting viruses", "Watching movies", "Printing on paper"], "id": 6}, {"module": 1, "type": 1, "q": "What function does BIOS/UEFI perform?", "correct": ["Booting the operating system"], "wrong": ["Playing a tune", "Modifying an image", "Removing viruses", "Copying a file"], "id": 7}, {"module": 1, "type": 1, "q": "Did first-generation computers have operating systems?", "correct": ["No"], "wrong": ["Yes, Windows was installed", "Yes, Linux was installed", "Yes, macOS was installed", "Yes, Android was installed"], "id": 8}, {"module": 1, "type": 1, "q": "In what year did UNIX appear?", "correct": ["1969"], "wrong": ["1985", "1995", "2001", "2010"], "id": 9}, {"module": 1, "type": 1, "q": "In what year was MS-DOS first released?", "correct": ["1981"], "wrong": ["1970", "1990", "2000", "2015"], "id": 10}, {"module": 1, "type": 1, "q": "When was Windows 1.0 released?", "correct": ["1985"], "wrong": ["1995", "2005", "2010", "2020"], "id": 11}, {"module": 1, "type": 1, "q": "Which is an example of a modern mobile operating system?", "correct": ["Android"], "wrong": ["MS-DOS", "UNIX", "CP/M", "IBM 360"], "id": 12}, {"module": 1, "type": 1, "q": "What is a process?", "correct": ["A program in execution"], "wrong": ["A computer case", "Paper", "A BIOS chip", "A light-emitting diode"], "id": 13}, {"module": 1, "type": 1, "q": "What is the difference between compilers and interpreters?", "correct": ["Compilers only check a program and report its errors"], "wrong": ["Can interface with nonstandard types of input/output structures", "An application software package includes mathematical, statistical, and other methods for solving problems regardless of the subject area.", "Compilers make design decisions that satisfy requirements", "Checks whether software meets the requirements specified in the technical specification"], "id": 14}, {"module": 1, "type": 1, "q": "What is a directory?", "correct": ["A disk file with a specific name"], "wrong": ["A collection of homogeneous data stored under a specific name in computer memory", "A filename with a suffix is called a filename with an extension; depending on its form, the suffix is called the file type or file extension", "It is used to prepare various printed documents such as reference materials, reports, statements, and articles", "This software schedules working time"], "id": 15}, {"module": 1, "type": 1, "q": "What does the concept of a disk's file structure include?", "correct": ["COPY , REN"], "wrong": ["Formatting a floppy disk or a disk", "Norton disk doctor", "Progress", "Estimaxed"], "id": 16}, {"module": 1, "type": 1, "q": "Deleting the root directory?", "correct": ["RD"], "wrong": ["COPY", "REN", "Norton disk doctor", "Progress"], "id": 17}, {"module": 1, "type": 1, "q": "What main modules does the MS-DOS operating system consist of?", "correct": ["The Basic Input/Output System (BIOS); the operating system startup block (Boot Sector) or initial boot block (Boot Record)"], "wrong": ["A program in Pascal", "A text file", "Virtual memory", "A listing (program listing)"], "id": 18}, {"module": 1, "type": 1, "q": "What is the function of the resident BIOS module?", "correct": ["Performs many basic and general-purpose operating system functions."], "wrong": ["Using object-based operations", "Utility programs that provide services to the user", "A program that presents a series of simple prompts to the user or runs automatically without specific user interaction", "Due to increases in external storage and RAM capacity, processor resources, and the variety of peripheral device types, etc."], "id": 19}, {"module": 1, "type": 1, "q": "The command for making a complete copy of a disk", "correct": ["DISKCOPY"], "wrong": ["MODE", "TREE", "RD", "REN"], "id": 20}, {"module": 1, "type": 1, "q": "CTRL+F1", "correct": ["Hide the left panel"], "wrong": ["Hide the right panel", "Sort the filenames displayed in the current subdirectory alphabetically", "Display the file search window", "Create a document"], "id": 21}, {"module": 1, "type": 1, "q": "What is the DIR command used for?", "correct": ["A list of files in a directory"], "wrong": ["A utility that provides services to the user", "Presents a series of simple prompts to the user", "Commands are based on machine-code programs stored in disk files or included in the MS-DOS command interpreter.", "A collection of items that combine procedures"], "id": 22}, {"module": 1, "type": 1, "q": "New Technology File System —", "correct": ["NTFS"], "wrong": ["MFT", "DISKS", "Bitmap", "RAID"], "id": 23}, {"module": 1, "type": 1, "q": "$ Upcan-", "correct": ["Lowercase and uppercase letters in a filename"], "wrong": ["Presents a series of simple prompts to the user", "Root directory", "NTFS", "RAID"], "id": 24}, {"module": 1, "type": 1, "q": "High Performance File System", "correct": ["HPFS"], "wrong": ["Presents a series of simple prompts to the user", "Root directory", "NTFS", "RAID"], "id": 25}, {"module": 1, "type": 1, "q": "The concept of a process includes —", "correct": ["All answers are correct"], "wrong": ["Program data", "Program code", "Processor address registers", "The contents of the memory stack"], "id": 26}, {"module": 1, "type": 1, "q": "The state of a completed process —", "correct": ["terminated"], "wrong": ["ready", "waiting", "running", "All answers are correct"], "id": 27}, {"module": 1, "type": 1, "q": "The state of a newly created process —", "correct": ["New"], "wrong": ["ready", "waiting", "terminated", "running"], "id": 28}, {"module": 1, "type": 1, "q": "A process that is waiting —", "correct": ["waiting"], "wrong": ["ready", "terminated", "running", "New"], "id": 29}, {"module": 1, "type": 1, "q": "A set of ordered locations in actual RAM —", "correct": ["Physical memory"], "wrong": ["Dynamic memory", "Static memory", "Mathematical memory", "Geometric memory"], "id": 30}, {"module": 1, "type": 1, "q": "Which virtual memory organization method divides program fragments into equal-sized parts?", "correct": ["Paging"], "wrong": ["Dynamic memory", "Static memory", "Mathematical memory", "Geometric memory"], "id": 31}, {"module": 1, "type": 1, "q": "Give examples of commands for moving from the current directory to a lower-level directory.", "correct": ["C:\\ DOS> CD.. return to C:\\"], "wrong": ["C:\\> CD DOS", "C:\\ BASIC >dir*. Bas", "C:\\>RD fruit", "C:\\>dir /p (/p — pause)"], "id": 32}, {"module": 1, "type": 1, "q": "The command for moving to a subdirectory", "correct": ["C:\\> CD DOS"], "wrong": ["C:\\ BASIC >dir*. Bas", "C:\\ DOS> CD.. return to C:\\", "C:\\>RD fruit", "C:\\>dir /p (/p — pause)"], "id": 33}, {"module": 1, "type": 1, "q": "What does printing a text file using the TYPE command mean?", "correct": ["Display a text file on the screen"], "wrong": ["To clear the screen", "Label a disk", "Check a defective area of a disk", "Organize the placement of files on a disk"], "id": 34}, {"module": 1, "type": 1, "q": "How can you delete one file or all files?", "correct": ["DEL"], "wrong": ["COPY", "REN", "Check a defective area of a disk", "COPY CON"], "id": 35}, {"module": 1, "type": 1, "q": "How can you copy a file from the current directory to a directory in another branch?", "correct": ["COPY"], "wrong": ["REN", "TIME", "DEL", "COPY CON"], "id": 36}, {"module": 1, "type": 1, "q": "If copying also involves renaming the file, what changes in the command?", "correct": ["The filename"], "wrong": ["The file time", "Free space", "Initialization or formatting", "Removing a directory"], "id": 37}, {"module": 1, "type": 1, "q": "Write the command for combining two files.", "correct": ["Union"], "wrong": ["COPY", "TIME", "DEL", "COPY CON"], "id": 38}, {"module": 1, "type": 1, "q": "How can you print the contents of a file using the COPY command?", "correct": ["C:\\copy askar"], "wrong": ["C:\\ren kurs kursant", "C::/copy Gulnar", "a:\\copy con astana", "d:\\type maket"], "id": 39}, {"module": 1, "type": 1, "q": "Capabilities of the COPY command.", "correct": ["Copy files from one location to another"], "wrong": ["Create a text file", "Rename a file", "Display the contents of a text file on the screen", "Clear the screen"], "id": 40}, {"module": 1, "type": 1, "q": "What is the FORMAT command used for, and how is it used?", "correct": ["To store information on a new floppy disk, the operating system must prepare concentric tracks and divide them into sectors (the command used to prepare the disk in this way is the formatting command)"], "wrong": ["Copy files from one location to another", "Rename a file", "Display the contents of a text file on the screen", "Clear the screen"], "id": 41}, {"module": 1, "type": 1, "q": "How do you back up a disk, and how do you verify that the procedure was successful?", "correct": ["ALFA.BAK"], "wrong": ["NORTON.TXT", "PAPER.DOC", "PROG.BAS", "PAPER.CHI"], "id": 42}, {"module": 1, "type": 1, "q": "Which operating system commands do you know besides the basic ones?", "correct": ["Type, DISKCOPY"], "wrong": ["ALFA.BAK, PAPER.DOC", "COPY", "PROG.BAS, PAPER.CHI", "DEL"], "id": 43}, {"module": 1, "type": 1, "q": "When does a prompt to reset the date and time appear during operating system startup?", "correct": ["DATA"], "wrong": ["Type, DISKCOPY", "ALFA.BAK, PAPER.DOC", "COPY", "DEL"], "id": 44}, {"module": 1, "type": 1, "q": "What is a batch file, and what are the rules for creating one?", "correct": ["Command files organize information transfer, file copying and deletion, and text"], "wrong": ["determines the initial state of the computer", "The MS-DOS command for moving from the current directory to a subdirectory", "A program that presents a series of simple prompts to the user or runs automatically without specific user interaction.", "Utility programs that provide services to the user File"], "id": 45}, {"module": 1, "type": 1, "q": "The system area consists of the following components:", "correct": ["All answers are correct"], "wrong": ["Root directory", "Boot records", "Reserved sectors", "File Allocation Table"], "id": 46}, {"module": 1, "type": 1, "q": "The maximum capacity of the NTFS file system", "correct": ["16 exabytes"], "wrong": ["1 MB", "1024 KB", "1024 GB", "5All answers are correct"], "id": 47}, {"module": 1, "type": 1, "q": "In general, a functionally complete system element that operates according to an intermodule interface", "correct": ["All answers are correct"], "wrong": ["Module", "Memory", "Principle", "Fragment"], "id": 48}, {"module": 1, "type": 1, "q": "A program used to combine scattered file fragments on disks", "correct": ["Scandisk"], "wrong": ["Defrag", "FAT32", "Format", "All of the given answers are correct"], "id": 49}, {"module": 1, "type": 1, "q": "Which system characteristics does the modularity principle reflect?", "correct": ["Technical and operational"], "wrong": ["Mathematical and dynamic", "Physical and technical", "Static", "All of the given answers are correct"], "id": 50}, {"module": 1, "type": 1, "q": "What are the role and functions of an operating system?", "correct": ["Complements the hardware of any personal computer and organizes interaction between application programs and internal devices"], "wrong": ["For printing data", "A broad group of programs for creating and editing graphical images", "It is used to prepare various printed documents such as reference materials, reports, statements, and articles", "This software schedules working time"], "id": 51}, {"module": 1, "type": 1, "q": "How many basic principles are there for building operating systems?", "correct": ["5"], "wrong": ["4", "2", "6", "3"], "id": 52}, {"module": 1, "type": 1, "q": "Temporary high-speed memory created by special programs from parts of internal memory other than ROM and from hard disk storage —", "correct": ["Virtual memory"], "wrong": ["Dynamic approach", "A way of organizing tasks that creates the appearance of several programs executing on a single-processor computing system", "One of the elements that must be included in its composition", "Operating systems consist of many software modules"], "id": 53}, {"module": 1, "type": 1, "q": "External drivers —", "correct": ["Run without interaction and are installed separately from MS-DOS, with a peripheral device, or independently"], "wrong": ["Dynamic approach", "A program that presents a series of simple prompts to the user or runs automatically without specific user interaction.", "One of the elements that must be included in its composition", "Operating systems consist of many software modules"], "id": 54}, {"module": 1, "type": 1, "q": "Memory —", "correct": ["A functional component of a computer designed to receive, store, and transfer data"], "wrong": ["The smallest unit of information that can take only one of the values 0 and 1", "A way of organizing tasks that creates the appearance of several programs executing on a single-processor computing system", "One of the elements that must be included in its composition", "Operating systems consist of many software modules"], "id": 55}, {"module": 1, "type": 1, "q": "The main function of a file system:", "correct": ["Storing and organizing files"], "wrong": ["Recording music", "Copying video", "Cleaning a printer", "Installing BIOS"], "id": 56}, {"module": 1, "type": 1, "q": "The function of the F6 key", "correct": ["Rename or move the selected file or directory"], "wrong": ["Copy the contents of the selected subdirectory, file, or group of files in the current directory", "Delete the selected file, directory, or group of files in the current directory", "The command for creating a new directory in NC", "Display the user menu"], "id": 57}, {"module": 1, "type": 1, "q": "The function of the F8 key", "correct": ["Delete the selected file, directory, or group of files in the current directory"], "wrong": ["Copy the contents of the selected subdirectory, file, or group of files in the current directory", "Rename or move the selected file or directory", "The command for creating a new directory in NC", "None of the answers is correct"], "id": 58}, {"module": 1, "type": 1, "q": "How can software products be classified?", "correct": ["System software and application software packages"], "wrong": ["Patent protection or a trade secret designation", "Comprehensive testing", "Design and development", "Testing and trial use"], "id": 59}, {"module": 1, "type": 1, "q": "What does system software include?", "correct": ["Software products that process information from various subject areas"], "wrong": ["Copying and archiving", "Comprehensive testing", "Factors that directly or indirectly affect project outcomes", "Project implementation"], "id": 60}, {"module": 1, "type": 1, "q": "What is the function of the resident BIOS module?", "correct": ["Performs many basic and general-purpose operating system functions"], "wrong": ["Using object-based operations", "Utility programs that provide services to the user", "A program that presents a series of simple prompts to the user or runs automatically without specific user interaction", "Due to increases in external storage and RAM capacity, processor resources, and the variety of peripheral device types, etc."], "id": 61}, {"module": 1, "type": 1, "q": "What is the function of the IO.SYS extension module?", "correct": ["Files that extend the capabilities of the operating system"], "wrong": ["A reference information file", "Utility programs that provide services to the user", "A program that presents a series of simple prompts to the user or runs automatically without specific user interaction", "A collection of items that combine procedures"], "id": 62}, {"module": 1, "type": 1, "q": "What is the function of the MS-DOS.SYS core disk operating system module?", "correct": ["Files that extend the capabilities of the operating system"], "wrong": ["Determines the initial state of the computer", "Utility programs that provide services to the user", "A program that presents a series of simple prompts to the user or runs automatically without specific user interaction", "A collection of items that combine procedures"], "id": 63}, {"module": 1, "type": 1, "q": "What is the function of the COMMAND.COM command interpreter?", "correct": ["A system command file, an executable file"], "wrong": ["Utility programs that provide services to the user", "A program that presents a series of simple prompts to the user or runs automatically without specific user interaction", "Files that extend the capabilities of the operating system", "A collection of items that combine procedures"], "id": 64}, {"module": 1, "type": 1, "q": "Indicate the year in which the OS/2 operating system first appeared.", "correct": ["1992"], "wrong": ["1991", "1993", "1996", "1998"], "id": 65}, {"module": 1, "type": 1, "q": "Where is the OS/2 operating system used?", "correct": ["In ATMs"], "wrong": ["On personal computers", "In computing machines", "All answers are correct", "There are no correct answers"], "id": 66}, {"module": 1, "type": 1, "q": "What is a file?", "correct": ["A named sequence of bytes of any length"], "wrong": ["Any data saved under a name", "The smallest unit of data storage", "Consists of regular files and folders", "None of the answers is correct"], "id": 67}, {"module": 1, "type": 1, "q": "What does memory management provide?", "correct": ["Allocating the memory required by programs"], "wrong": ["Turning on the computer", "Reducing screen brightness", "Increasing the volume", "Feeding paper"], "id": 68}, {"module": 1, "type": 1, "q": "How is device management implemented?", "correct": ["A driver"], "wrong": ["A file", "A virus", "A program window", "A document"], "id": 69}, {"module": 1, "type": 1, "q": "Name the types of user interfaces:", "correct": ["CLI"], "wrong": ["Computer games", "The BIOS menu", "Paper", "A fan"], "id": 70}, {"module": 1, "type": 1, "q": "An element included in the structure of a process:", "correct": ["Stack"], "wrong": ["Printer", "Power supply", "Monitor", "External disk"], "id": 71}, {"module": 1, "type": 1, "q": "One of the main process states:", "correct": ["Running"], "wrong": ["Printing", "Copying", "Loading", "Shutting down"], "id": 72}, {"module": 1, "type": 1, "q": "What is communication between processes called?", "correct": ["IPC"], "wrong": ["BIOS", "POST", "GUI", "CLI"], "id": 73}, {"module": 1, "type": 1, "q": "What is a deadlock?", "correct": ["Access to resources comes to a halt"], "wrong": ["Allocating memory", "Terminating processes", "Opening a file", "Installing an application"], "id": 74}, {"module": 1, "type": 1, "q": "A type of process scheduling algorithm:", "correct": ["Round Robin"], "wrong": ["BIOS boot", "Antivirus scan", "Windows update", "Driver install"], "id": 75}, {"module": 1, "type": 1, "q": "What is a thread?", "correct": ["The smallest unit of execution within a process"], "wrong": ["A sheet of paper", "Monitor", "A graphics card", "Power supply"], "id": 76}, {"module": 1, "type": 1, "q": "What is the difference between a process and a thread?", "correct": ["A process has its own address space, while threads share it"], "wrong": ["A process is heavyweight, and a thread is not lightweight", "They are the same", "Both are used only for games", "Works through BIOS"], "id": 77}, {"module": 1, "type": 1, "q": "An advantage of multithreaded programming:", "correct": ["Efficient use of processor resources"], "wrong": ["Using less paper", "Shutting down the computer earlier", "Playing music automatically", "Enlarging the screen"], "id": 78}, {"module": 1, "type": 1, "q": "A tool used for synchronization:", "correct": ["Semaphore"], "wrong": ["Monitor screen", "Paper", "BIOS", "Printer"], "id": 79}, {"module": 1, "type": 1, "q": "The function for creating a thread in Windows:", "correct": ["CreateThread"], "wrong": ["DeleteFile", "CopyFile", "Print", "Shutdown"], "id": 80}, {"module": 1, "type": 1, "q": "One method of memory management:", "correct": ["Segmentation"], "wrong": ["Turning on a monitor", "Loading paper", "Installing BIOS", "Assembling a keyboard"], "id": 81}, {"module": 1, "type": 1, "q": "The purpose of virtual memory:", "correct": ["Extending physical memory"], "wrong": ["Shutting down the computer", "Opening the screen", "Updating BIOS", "Feeding paper into a printer"], "id": 82}, {"module": 1, "type": 1, "q": "When does memory fragmentation occur?", "correct": ["When memory is not allocated contiguously"], "wrong": ["When the computer is turned off", "When BIOS has not loaded", "When the monitor is not working", "When there is no paper"], "id": 83}, {"module": 1, "type": 1, "q": "The purpose of cache memory:", "correct": ["Providing fast access to frequently used data"], "wrong": ["Storing music", "Recording a movie", "Increasing sound volume", "Supplying power"], "id": 84}, {"module": 1, "type": 1, "q": "The memory management unit:", "correct": ["MMU"], "wrong": ["HDD", "BIOS", "Paper", "Sound card"], "id": 85}, {"module": 1, "type": 1, "q": "What is a file?", "correct": ["A unit of information storage"], "wrong": ["A computer case", "Monitor", "Power supply", "Keyboard"], "id": 86}, {"module": 1, "type": 1, "q": "An example of a file system:", "correct": ["NTFS"], "wrong": ["BIOS", "CPU", "GPU", "HDMI"], "id": 87}, {"module": 1, "type": 1, "q": "A program used to work with devices:", "correct": ["A driver"], "wrong": ["A paper printer", "Antivirus", "Monitor", "Microphone"], "id": 88}, {"module": 1, "type": 1, "q": "What does the Process Control Block (PCB) describe?", "correct": ["The state of a process"], "wrong": ["Paper size", "Screen brightness", "BIOS version", "Fan speed"], "id": 89}, {"module": 1, "type": 1, "q": "One of the process states:", "correct": ["Waiting"], "wrong": ["Printing", "Loading", "Formatting", "Copying"], "id": 90}, {"module": 1, "type": 1, "q": "What is used in the Round Robin algorithm?", "correct": ["Time slices"], "wrong": ["Installing BIOS", "Feeding paper", "Recording sound", "Turning on a light"], "id": 91}, {"module": 1, "type": 1, "q": "An example of an IPC mechanism:", "correct": ["Pipe"], "wrong": ["BIOS", "Monitor", "Keyboard", "Printer"], "id": 92}, {"module": 1, "type": 1, "q": "Under what conditions does a deadlock occur?", "correct": ["When processes mutually block access to resources"], "wrong": ["When a file is opened", "When the computer is turned on", "When music is played", "When a driver is loaded"], "id": 93}, {"module": 1, "type": 1, "q": "The main difference between a process and a thread:", "correct": ["A thread uses the process's shared memory"], "wrong": ["They are the same", "Dependent on BIOS", "Both are intended only for games", "Works without paper"], "id": 94}, {"module": 1, "type": 1, "q": "One of the difficulties in multithreaded programming:", "correct": ["Deadlock"], "wrong": ["Power interruption", "A power outage", "Running out of paper", "Monitor failure"], "id": 95}, {"module": 1, "type": 1, "q": "An example of a CLI:", "correct": ["Bash"], "wrong": ["MS Word", "Excel", "Paint", "Photoshop"], "id": 96}, {"module": 1, "type": 1, "q": "An example of a GUI:", "correct": ["Windows Explorer"], "wrong": ["Bash", "CMD", "Top", "Ps"], "id": 97}, {"module": 1, "type": 1, "q": "The command for viewing processes in Linux:", "correct": ["ps"], "wrong": ["dir", "copy", "echo", "cls"], "id": 98}, {"module": 1, "type": 1, "q": "The command for creating a file in Linux:", "correct": ["touch"], "wrong": ["copy", "start", "echo off", "cls"], "id": 99}, {"module": 1, "type": 1, "q": "A tool for viewing processes in Windows:", "correct": ["Task Manager"], "wrong": ["Paint", "WordPad", "Notepad", "Excel"], "id": 100}, {"module": 1, "type": 1, "q": "The command for creating a directory:", "correct": ["mkdir"], "wrong": ["del", "winword", "paint", "copy"], "id": 101}, {"module": 1, "type": 1, "q": "The command for deleting a file in Linux:", "correct": ["rm"], "wrong": ["touch", "cat", "dir", "echo"], "id": 102}, {"module": 1, "type": 2, "q": "Select the main functions of an operating system:", "correct": ["Process management", "Memory management"], "wrong": ["Shutting down the computer", "Playing music", "Feeding paper", "Installing BIOS"], "id": 103}, {"module": 1, "type": 2, "q": "Indicate the types of user interfaces:", "correct": ["GUI", "CLI"], "wrong": ["Printer", "Monitor", "BIOS", "Power supply"], "id": 104}, {"module": 1, "type": 2, "q": "What characterized second-generation computers?", "correct": ["Assembly language and Fortran were used", "Batch processing systems appeared"], "wrong": ["Windows was installed", "Android was released", "They operated without paper", "A sound card was added"], "id": 105}, {"module": 1, "type": 2, "q": "What is included in the structure of a process?", "correct": ["Program code", "Process Control Block (PCB)"], "wrong": ["Monitor", "BIOS", "Keyboard", "Printer"], "id": 106}, {"module": 1, "type": 2, "q": "Select the main process states:", "correct": ["Running", "Ready"], "wrong": ["Deleting", "Copying", "Printing", "BIOS"], "id": 107}, {"module": 1, "type": 2, "q": "Types of process scheduling:", "correct": ["Short-term", "Long-term"], "wrong": ["Paper scheduling", "Sound allocation", "Turning on a monitor", "Configuring a printer"], "id": 108}, {"module": 1, "type": 2, "q": "Select the advantages of multithreaded programming:", "correct": ["Increasing program speed", "Efficient use of processor resources"], "wrong": ["Updating BIOS", "Saving paper", "Changing sound", "Connecting a monitor"], "id": 109}, {"module": 1, "type": 2, "q": "Which of the following are synchronization tools?", "correct": ["Semaphore", "Mutex"], "wrong": ["Monitor screen", "Power supply", "Printer", "BIOS"], "id": 110}, {"module": 1, "type": 2, "q": "Advantages of virtual memory:", "correct": ["Isolates programs", "Allows multiple programs to run concurrently"], "wrong": ["Updates BIOS", "Shuts down the computer", "Turns on the monitor", "Reduces the volume"], "id": 111}, {"module": 1, "type": 2, "q": "Memory management methods:", "correct": ["Paging", "Segmentation"], "wrong": ["BIOS setup", "Connecting a printer", "Turning on sound", "Feeding paper"], "id": 112}, {"module": 1, "type": 2, "q": "Indicate the main functions of an operating system:", "correct": ["Process management", "Memory management"], "wrong": ["Playing music", "Shutting down the computer", "Cleaning a printer", "Coloring the screen"], "id": 113}, {"module": 1, "type": 2, "q": "Features of UNIX:", "correct": ["Developed in 1969", "Supported multiple users"], "wrong": ["Released on Windows", "Written based on Android", "Ran in BIOS", "Was a music player"], "id": 114}, {"module": 1, "type": 3, "q": "Select the main elements of a process:", "correct": ["Program code", "Data area", "Stack"], "wrong": ["Power supply", "Printer", "Monitor", "BIOS", "Paper"], "id": 115}, {"module": 1, "type": 3, "q": "The main process states:", "correct": ["Running", "New", "Ready"], "wrong": ["Printing", "BIOS", "Copying", "Loading", "Shutdown"], "id": 116}, {"module": 1, "type": 3, "q": "Scheduling algorithms:", "correct": ["FCFS", "Priority Scheduling", "Round Robin"], "wrong": ["BIOS", "Antivirus", "Printer setup", "Firewall", "Monitor config"], "id": 117}, {"module": 1, "type": 3, "q": "Which memory management methods do you know?", "correct": ["Segmentation", "Direct allocation", "Paging"], "wrong": ["Printer", "BIOS", "Keyboard", "Monitor", "Paper"], "id": 118}, {"module": 1, "type": 3, "q": "Name the advantages of virtual memory:", "correct": ["Providing programs with unlimited memory", "Running multiple processes concurrently", "Efficient memory use"], "wrong": ["Shutting down the computer", "Feeding paper", "Playing music", "Updating BIOS", "Opening a screen"], "id": 119}, {"module": 1, "type": 3, "q": "Synchronization tools:", "correct": ["Semaphore", "Mutex", "Monitor (software synchronization construct)"], "wrong": ["Paper", "BIOS", "Sound card", "Printer", "Screen"], "id": 120}, {"module": 1, "type": 3, "q": "Advantages of multithreaded programming:", "correct": ["Efficient processor use", "Speeding up a program", "Performing parallel computations"], "wrong": ["Updating BIOS", "Cleaning a printer", "Playing music", "Saving paper", "Coloring the screen"], "id": 121}, {"module": 1, "type": 3, "q": "Which synchronization tools do you know?", "correct": ["Semaphore", "Mutex", "Monitor (software synchronization construct)"], "wrong": ["Paper", "Printer", "BIOS", "Sound card", "Screen"], "id": 122}, {"module": 1, "type": 3, "q": "Name the memory management methods:", "correct": ["Direct allocation", "Segmentation", "Paging"], "wrong": ["BIOS", "Printer", "Paper", "Monitor", "Keyboard"], "id": 123}, {"module": 1, "type": 3, "q": "Select the advantages of virtual memory:", "correct": ["Providing programs with unlimited memory", "Running multiple processes concurrently", "Efficient memory use"], "wrong": ["Shutting down the computer", "Updating BIOS", "Playing music", "Feeding paper", "Opening a screen"], "id": 124}, {"module": 2, "type": 1, "q": "Physical RAM is", "correct": ["An ordered set of RAM cells."], "wrong": ["The connection of memory with cells", "Information components of the processor", "The set of all possible address values", "The ability to organize the computing process efficiently in RAM"], "id": 125}, {"module": 2, "type": 1, "q": "Indicate into which contiguous sections RAM is divided", "correct": ["Static, dynamic"], "wrong": ["Static, free-area", "Dynamic, multicore", "Segment, virtual", "Multitasking, free-area"], "id": 126}, {"module": 2, "type": 1, "q": "When working with a disk, the operating system uses its own unit of disk space. What is this unit called?", "correct": ["cluster"], "wrong": ["sector", "track", "partition", "cell"], "id": 127}, {"module": 2, "type": 1, "q": "What determines the potential capabilities, technical and user parameters of operating systems?", "correct": ["System architecture"], "wrong": ["Addresses", "RAM", "Virtual memory", "Segment"], "id": 128}, {"module": 2, "type": 1, "q": "Which of the following is not considered an object of the Windows operating system?", "correct": ["processor."], "wrong": ["taskbar", "folder", "file", "desktop"], "id": 129}, {"module": 2, "type": 1, "q": "Indicate the basic principles of building an operating system", "correct": ["Modularity, virtualization, mobility, generation of operating systems from software components"], "wrong": ["Modularity and mobility", "Definiteness, virtualization", "Multiprogramming, segmentation and generation", "Static and dynamic"], "id": 130}, {"module": 2, "type": 1, "q": "What kind of software does an operating system belong to?", "correct": ["system software"], "wrong": ["software", "application software", "instrumental (tool) software", "information and technical support"], "id": 131}, {"module": 2, "type": 1, "q": "Indicate the function of the modular principle", "correct": ["Being placed in RAM, it ensures efficient organization of the computing process"], "wrong": ["abstraction of real resources, maximization of their properties", "fast transition of the operating system to other information platforms", "adding applications and introducing changes to operating systems", "servicing modular and interchangeable extensions"], "id": 132}, {"module": 2, "type": 1, "q": "Indicate the component that is not part of the standard interface of the Windows operating system", "correct": ["command input line."], "wrong": ["work area, tools (toolbars)", "help system", "control elements (minimize, maximize, close, etc.)", "no correct answer"], "id": 133}, {"module": 2, "type": 1, "q": "Indicate the service function of the microkernel", "correct": ["Virtual memory management, organization of communication between processes, management of input/output and interrupts"], "wrong": ["Servicing modular and interchangeable extensions", "Synchronization of objects", "Using all the capabilities of the processor", "All answers are correct"], "id": 134}, {"module": 2, "type": 1, "q": "Internal commands are", "correct": ["commands built into DOS"], "wrong": ["commands that have the extensions .sys, .exe, .com", "commands that have the extensions .txt, .doc", "commands intended for creating files and directories", "All answers are correct"], "id": 135}, {"module": 2, "type": 1, "q": "Indicate the function of the virtualization principle", "correct": ["It gives the ability to abstract real resources and minimize their properties"], "wrong": ["The ability to organize the computing process efficiently by being placed in RAM", "servicing modular and interchangeable extensions", "the ability to use discrete space efficiently", "support for large-capacity disks"], "id": 136}, {"module": 2, "type": 1, "q": "Function of the mobile principle", "correct": ["The ability of the operating system to quickly move to other information platforms"], "wrong": ["Support for large-capacity disks", "Servicing modular and interchangeable extensions", "Virtual memory management, organization of communication between processes", "All answers are correct"], "id": 137}, {"module": 2, "type": 1, "q": "Function of external memory", "correct": ["long-term storage of information independent of the moment in time"], "wrong": ["storing information inside the computer", "storing operational, frequently changing information in the process of solving a problem", "processing information at the current moment in time", "All answers are correct"], "id": 138}, {"module": 2, "type": 1, "q": "In which operating systems is the NTFS system mostly used?", "correct": ["Windows 2000, XP."], "wrong": ["Windows 95, 98", "Windows, UNIX", "OS/2, MS DOS", "UNIX, Windows ME"], "id": 139}, {"module": 2, "type": 1, "q": "Indicate the correct statement", "correct": ["Internal memory is high-speed memory of limited capacity"], "wrong": ["Internal memory is intended for long-term storage of information", "Internal memory performs logical and arithmetic operations", "Internal memory is memory intended for operational storage of programs and data", "Magnetic disk storage devices are devices intended for storing large volumes of information"], "id": 140}, {"module": 2, "type": 1, "q": "Indicate the file system that supports large-capacity disks, parallel processing of data streams, creation of file attributes, and ensures security for files and directories", "correct": ["N T F S"], "wrong": ["User", "ATFS", "Speedisk", "NFS"], "id": 141}, {"module": 2, "type": 1, "q": "Name the components of the kernel", "correct": ["Kernel, User, GDI"], "wrong": ["GBB, User", "ATS, NTFS", "Kernel, GDI", "Plug and Play"], "id": 142}, {"module": 2, "type": 1, "q": "Indicate the function of the Kernel module", "correct": ["Process scheduling, support for thread execution, synchronization of objects, working with files"], "wrong": ["Virtual memory management, organization of communication between processes, management of input/output and interrupts", "Efficient use of discrete space", "Organization of communication between processes", "Support for large-capacity disks, parallel processing of data streams"], "id": 143}, {"module": 2, "type": 1, "q": "Indicate the function of the User module", "correct": ["Managing input via the keyboard and pointing devices and managing output via the user interface"], "wrong": ["Support for large-capacity disks, parallel processing of data streams, creation of file attributes", "Being placed in RAM, efficient organization of the computing process", "Efficient use of discrete space", "No correct answer"], "id": 144}, {"module": 2, "type": 1, "q": "Indicate the function of the GDI module", "correct": ["Managing the operation of the device's graphics drivers"], "wrong": ["Support for large-capacity disks", "Process scheduling, synchronization of objects", "Efficient use of discrete space", "Memory management"], "id": 145}, {"module": 2, "type": 1, "q": "What is the registry?", "correct": ["A centralized information database"], "wrong": ["a mechanism of enabling and operation", "a signal mechanism", "a mechanism for automatic detection of devices", "a virtual request"], "id": 146}, {"module": 2, "type": 1, "q": "A named area of external memory into which data can be written and from which data can be read", "correct": ["File"], "wrong": ["directory", "partition", "cluster", "kernel"], "id": 147}, {"module": 2, "type": 1, "q": "The operating system interface is", "correct": ["A special interface of system and application programs"], "wrong": ["Changes in the order of task execution and their interrelations", "Input/output management, organization of a virtual request", "A program that works with signal mechanisms and mail pipelines", "An environment for organizing parallel processing of data streams"], "id": 148}, {"module": 2, "type": 1, "q": "Into how many logical segments is the memory image of the UNIX operating system divided?", "correct": ["3."], "wrong": ["4", "2", "5", "1"], "id": 149}, {"module": 2, "type": 1, "q": "A small program specially written for the purpose of causing damage is", "correct": ["Computer virus"], "wrong": ["logical memory", "special file", "root directory", "Algorithm"], "id": 150}, {"module": 2, "type": 1, "q": "A virus that is permanently stored in the computer's RAM is called a ... virus", "correct": ["Resident"], "wrong": ["Non-resident", "Undefined", "Derivative", "Logical"], "id": 151}, {"module": 2, "type": 1, "q": "Indicate the program used to merge fragments of files that have been broken apart and scattered on disks", "correct": ["Defrag."], "wrong": ["FAT32", "Scandisk", "Sony Vegas Pro", "File Splitter and Joiner"], "id": 152}, {"module": 2, "type": 1, "q": "Paged pool memory is", "correct": ["The amount of the kernel's paged virtual memory allocated to a process by the kernel or by drivers"], "wrong": ["The amount of virtual memory allocated to a process", "The amount of memory in the private working set plus the amount of memory used by the process that cannot be shared with other processes", "The total processor time, in seconds, allocated to the process since the moment it started", "The number of currently running threads of the process"], "id": 153}, {"module": 2, "type": 1, "q": "What is the special information structure created for each process (task descriptor, task control block) called?", "correct": ["Descriptor"], "wrong": ["identifier", "supervisor", "context", "constructor"], "id": 154}, {"module": 2, "type": 1, "q": "When a process is interrupted before it has finished, what is the information in the protected memory area (or the address of such an area), where the current values of the processor registers are stored, called?", "correct": ["task context"], "wrong": ["task cluster", "task descriptor", "task supervisor", "task identifier"], "id": 155}, {"module": 2, "type": 1, "q": "In the Windows operating system, what is any action or occurrence that is recorded in a log or requires notifying users or administrators called?", "correct": ["Event"], "wrong": ["account", "interrupt", "transaction", "input-output"], "id": 156}, {"module": 2, "type": 1, "q": "Where are events registered and stored in the operating system?", "correct": ["In event logs"], "wrong": ["in contents", "in the constructor", "in a system file", "in the registrar"], "id": 157}, {"module": 2, "type": 1, "q": "Events:", "correct": ["provide important chronological information"], "wrong": ["are responsible for security", "identify and prevent errors and carry out diagnostics", "all answers are correct", "help to carry out system monitoring"], "id": 158}, {"module": 2, "type": 1, "q": "The \"Event Viewer\" program is", "correct": ["A snap-in of the management console (MMC) intended for viewing and managing event logs"], "wrong": ["the shell of the operating system", "an event recorder that keeps track of all events", "a transaction log", "a data bank in which the current values of the processor registers are stored"], "id": 159}, {"module": 2, "type": 1, "q": "What is the place that stores information about the resources of a process and the permission to use them (pointers to open files, information about unfinished input/output operations, etc.) called?", "correct": ["Descriptor"], "wrong": ["identifier", "supervisor", "context", "cluster"], "id": 160}, {"module": 2, "type": 1, "q": "Indicate the operations that are not within the competence of the \"Event Viewer\" program", "correct": ["Changing the settings of user accounts"], "wrong": ["viewing events of specific logs", "applying event filters and saving them as custom views for future use", "creating subscriptions to events and managing them", "assigning the performance of specific actions upon the occurrence of a certain event"], "id": 161}, {"module": 2, "type": 1, "q": "What is the Windows log that stores events related to specific applications called?", "correct": ["Application"], "wrong": ["Security", "Setup", "System", "Windows PowerShell"], "id": 162}, {"module": 2, "type": 1, "q": "In which log are events related to the use of the PowerShell shell recorded?", "correct": ["Windows PowerShell log"], "wrong": ["Applications log", "Security log", "Hardware Events log", "System log"], "id": 163}, {"module": 2, "type": 1, "q": "This log stores events of the operating system or its components, for example, failures during the startup of services or the initialization of drivers, general system-wide messages and other messages related to the system. Which log is described?", "correct": ["System log"], "wrong": ["Hardware Events log", "Windows PowerShell log", "Applications log", "Security log"], "id": 164}, {"module": 2, "type": 1, "q": "What levels of importance can the system log and the application log of events have?", "correct": ["all answers are correct"], "wrong": ["notice", "warning", "error, critical error", "failure audit, success audit"], "id": 165}, {"module": 2, "type": 1, "q": "The time spent executing user-mode instructions of the central processor (CPU), in CPU ticks, is", "correct": ["processor busyness"], "wrong": ["CPU load", "CPU time", "descriptor", "interrupt"], "id": 166}, {"module": 2, "type": 1, "q": "What is the system program used for comprehensive monitoring and management of running programs and network activity called? With the help of this program, you can manage any process taking place on the computer.", "correct": ["Task Manager"], "wrong": ["Event Viewer", "Accounts", "System Monitor", "MMC consoles"], "id": 167}, {"module": 2, "type": 1, "q": "What is the management console snap-in that provides tools for analyzing system performance called?", "correct": ["System Monitor"], "wrong": ["MMC consoles", "Task Manager", "Event Viewer", "Accounts"], "id": 168}, {"module": 2, "type": 1, "q": "Name the tools for assessing the state or activity of a system that may be part of the operating system or part of individual applications", "correct": ["Performance counters"], "wrong": ["Thread counters", "Descriptors", "Contents", "Consoles"], "id": 169}, {"module": 2, "type": 1, "q": "Function of the ScanDisk program", "correct": ["Checking the disk"], "wrong": ["Archiving files", "Formatting the disk", "Defragmenting the disk", "Activating Windows"], "id": 170}, {"module": 2, "type": 1, "q": "What is the manager that controls memory allocation, registration, page clearing and placement called?", "correct": ["Virtual memory manager"], "wrong": ["Task manager", "Memory management", "Descriptors", "Consoles"], "id": 171}, {"module": 2, "type": 1, "q": "Which memory model is used in the Windows NT operating system?", "correct": ["flat model"], "wrong": ["virtual model", "spatial model", "plane model", "adaptive model"], "id": 172}, {"module": 2, "type": 1, "q": "What are the programs that provide service functions to the user and extend the standard capabilities of computer hardware and operating systems called?", "correct": ["Utilities"], "wrong": ["drivers", "scanners", "dispatchers", "peripherals"], "id": 173}, {"module": 2, "type": 1, "q": "Command to open a file in an archive", "correct": ["Extract files"], "wrong": ["Creating archive", "Add files", "Add to archive", "Add dialog"], "id": 174}, {"module": 2, "type": 1, "q": "Command to go to the disk defragmentation utility", "correct": ["Accessories - Disk Defragmenter"], "wrong": ["Accessories - System Tools - Disk Defragmenter", "Context menu - Disk Defragmenter", "My Computer - Disk Defragmenter", "All answers are correct"], "id": 175}, {"module": 2, "type": 1, "q": "Main tasks of the ScanDisk program", "correct": ["Checking the disk"], "wrong": ["formatting the disk", "archiving files", "defragmenting the disk", "activating Windows"], "id": 176}, {"module": 2, "type": 1, "q": "Disk defragmentation is", "correct": ["A utility"], "wrong": ["document", "file", "special program", "service program"], "id": 177}, {"module": 2, "type": 1, "q": "A standard text editor that uses only one font type", "correct": ["Notepad"], "wrong": ["Paint", "WordPad", "MS DOS", "calculator"], "id": 178}, {"module": 2, "type": 1, "q": "How can the desktop picture be changed?", "correct": ["Start - Control Panel - Appearance and Themes"], "wrong": ["Start - Settings - Control Panel - Display", "Start - Settings - Control Panel - Desktop", "Settings - Control Panel - Desktop screen", "left-click on the desktop - Create desktop"], "id": 179}, {"module": 2, "type": 1, "q": "Windows: How is the context menu invoked?", "correct": ["Clicking the right mouse button"], "wrong": ["Pressing the ALT key", "Clicking the left mouse button", "Pressing the question mark key", "Pressing the CTRL key"], "id": 180}, {"module": 2, "type": 1, "q": "Indicate the antivirus programs:", "correct": ["Aidstest, Doctor Web."], "wrong": ["WinRar, WinZip", "WinZip, MS DOS", "Aidstest, WinRar", "UNIX, MS DOS"], "id": 181}, {"module": 2, "type": 1, "q": "Indicate the characteristic that is not typical for modern operating systems", "correct": ["providing a large set of system functions to application developers."], "wrong": ["support for multitasking", "support for network functions", "ensuring security and data protection", "ensuring transition between platforms"], "id": 182}, {"module": 2, "type": 1, "q": "Identify the correct statement regarding the concept of \"API function\"", "correct": ["API functions define the application programming interface"], "wrong": ["API functions do not receive permission to use computer resources when developing applications", "API functions implement the lowest level of the system kernel", "API function is a guide for the software administrator", "API functions are a set of functions of the system implemented in hardware"], "id": 183}, {"module": 2, "type": 1, "q": "Which of the following features is not typical for the Unix operating system?", "correct": ["orientation toward the use of a windowed graphical interface"], "wrong": ["openness and availability of the source code", "use of the high-level C programming language", "the possibility of moving fairly easily to other hardware platforms", "no correct answer"], "id": 184}, {"module": 2, "type": 1, "q": "What tasks must be solved when creating multiprogramming operating systems?", "correct": ["all answers are correct"], "wrong": ["protection of the code and data of different applications placed together in main memory", "centralized resource management by the operating system", "switching the processor from one application to another", "there is no need to place the code and data of many applications in main memory at once"], "id": 185}, {"module": 2, "type": 1, "q": "What can be the cause of an internal interrupt?", "correct": ["attempting to access a non-existent address and division by zero"], "wrong": ["attempting to execute a prohibited instruction", "clicking a mouse button", "entering into the command line a command that does not exist in the system", "entering a command in the Kazakh language"], "id": 186}, {"module": 2, "type": 1, "q": "Which operations define the interaction between the controller and the driver?", "correct": ["all answers are correct"], "wrong": ["checking the state of the device", "writing data to the controller registers", "reading data from the controller registers", "processing and detecting interrupts from the device"], "id": 187}, {"module": 2, "type": 1, "q": "What is included in the software level of the input/output subsystem?", "correct": ["drivers, system calls"], "wrong": ["input/output manager", "controllers", "utilities, drivers", "supervisors, semaphores"], "id": 188}, {"module": 2, "type": 1, "q": "What does the composition of the operating system kernel (under normal conditions) include?", "correct": ["all answers are correct"], "wrong": ["high-level resource managers", "hardware support of operating system functions by the processor", "basic executive modules", "a set of system API functions"], "id": 189}, {"module": 2, "type": 2, "q": "What are the main advantages of virtual memory?", "correct": ["Efficient use of physical memory.", "Isolation of the address space of programs."], "wrong": ["Management only by caching methods.", "Control of file system attributes.", "Support for external devices.", "Static allocation of memory."], "id": 190}, {"module": 2, "type": 2, "q": "What are the main functions of system calls?", "correct": ["Process management.", "Working with files."], "wrong": ["Only management of the command interface.", "Automatic installation of drivers.", "Only monitoring the operation of external devices.", "Hardware-level memory management."], "id": 191}, {"module": 2, "type": 2, "q": "What is the function of the command interpreter?", "correct": ["Receiving and executing commands.", "Executing system calls."], "wrong": ["Only managing network devices.", "Changing the attributes of file systems.", "Automatic memory allocation.", "Management of segment and paged memory."], "id": 192}, {"module": 2, "type": 2, "q": "What does the context of a process include?", "correct": ["The registers and the memory state of the process.", "The state and priority of the process."], "wrong": ["File system attributes.", "Configuration of network interfaces.", "Only the drivers of external devices.", "Command line history."], "id": 193}, {"module": 2, "type": 2, "q": "Into what types is the architecture of operating systems divided?", "correct": ["Microkernel.", "Monolithic."], "wrong": ["Only file system.", "Continuous devices.", "Only command interface.", "Hardware modules."], "id": 194}, {"module": 2, "type": 2, "q": "What are the main methods of organizing external memory?", "correct": ["Paged organization.", "Segmented organization."], "wrong": ["Only virtual memory management.", "Only monitoring the attributes of file systems.", "Checking network interfaces.", "Contiguous memory allocation."], "id": 195}, {"module": 2, "type": 2, "q": "What are the advantages of dynamic memory allocation?", "correct": ["Efficient use of memory.", "Flexible allocation of memory among processes."], "wrong": ["File system caching.", "Command line autocompletion.", "Only hardware memory allocation.", "Automatic installation of file system drivers."], "id": 196}, {"module": 2, "type": 2, "q": "What are the disadvantages of the static method of memory allocation?", "correct": ["Inefficient use of memory.", "Occurrence of fragmentation."], "wrong": ["Automatic memory allocation.", "Only the execution of system calls.", "The possibility of command line autocompletion.", "Only the organization of virtual memory."], "id": 197}, {"module": 2, "type": 2, "q": "What are the main functions of file systems?", "correct": ["Storing and organizing data.", "Managing access to files."], "wrong": ["Only executing system calls.", "Configuring hardware.", "Only working with the command line interface.", "Automatic setting of file attributes."], "id": 198}, {"module": 2, "type": 2, "q": "How is input/output management carried out in an OS?", "correct": ["By using device drivers.", "Through input/output management system calls."], "wrong": ["Only through the use of file systems.", "Through the configuration of network interfaces.", "Automatic saving of files.", "Only through the management of processor time."], "id": 199}, {"module": 2, "type": 2, "q": "What are the main components of virtual memory?", "correct": ["Page table.", "Virtual and physical memory."], "wrong": ["Only the drivers of external devices.", "Saving the command line history.", "Changing the attributes of file systems.", "Working with hardware complexes."], "id": 200}, {"module": 2, "type": 2, "q": "Which process scheduling algorithms are widely used?", "correct": ["Round Robin scheduling.", "First Come, First Served (FCFS)."], "wrong": ["Only management of hardware devices.", "Complex memory management.", "Automatic configuration of file systems.", "Only working in command line mode."], "id": 201}, {"module": 2, "type": 3, "q": "What are the features of a file system?", "correct": ["Hierarchy of files.", "Granting access to files.", "Data recovery."], "wrong": ["File synchronization.", "Automatic archiving of files.", "Memory cleaning.", "Allocation of system resources.", "Locking methods."], "id": 202}, {"module": 2, "type": 3, "q": "What are the methods of process synchronization?", "correct": ["Semaphores.", "Mutexes.", "Signals."], "wrong": ["Time metrics.", "Logical time.", "Separation of processes.", "Resource allocation.", "memory"], "id": 203}, {"module": 2, "type": 3, "q": "What are the security measures of an operating system?", "correct": ["Passwords.", "Antivirus.", "Encryption."], "wrong": ["Changing the desktop.", "Updating drivers.", "Deleting a file", "Reinstalling the operating system.", "Automatic removal of programs."], "id": 204}, {"module": 2, "type": 3, "q": "What are the types of operating systems?", "correct": ["Single-user.", "Multi-user.", "Real-time."], "wrong": ["Local network.", "Cross-platform.", "Virtual.", "Mobile.", "Synchronization."], "id": 205}, {"module": 2, "type": 3, "q": "What interfaces exist in operating systems?", "correct": ["Graphical interface.", "Command interface.", "Program interface."], "wrong": ["Virtual interface.", "Dynamic interface.", "Network interface.", "Context interface.", "Touch interface."], "id": 206}, {"module": 2, "type": 3, "q": "What are the advantages of the modular architecture of operating systems?", "correct": ["Convenience.", "Easy extension of the system.", "Easy updating of modules."], "wrong": ["Changes to the user interface.", "Only one kernel.", "Writing complex code.", "Stability.", "Intended for only one function."], "id": 207}, {"module": 2, "type": 3, "q": "Why is operating system virtualization needed?", "correct": ["Efficient use of resources.", "Testing new operating systems.", "Increasing security."], "wrong": ["Using only one system.", "Data encryption.", "Saving memory.", "Using service programs.", "Increasing operating speed."], "id": 208}, {"module": 2, "type": 3, "q": "Why is memory virtualization needed?", "correct": ["Increasing the user's memory.", "Separation of processes.", "Efficient use of memory."], "wrong": ["Data encryption.", "Increasing the speed of processes.", "Memory cleaning.", "Archiving files.", "Caching."], "id": 209}, {"module": 2, "type": 3, "q": "What are the advantages of the multitasking mode in operating systems?", "correct": ["Efficient use of resources.", "Running several programs at the same time.", "Fast management of processes."], "wrong": ["Executing only one task.", "System stability.", "Improvement of the user interface.", "Data encryption.", "Memory saving."], "id": 210}, {"module": 2, "type": 3, "q": "What are the features of the file system in operating systems?", "correct": ["Hierarchy of files.", "Granting access to files.", "Data recovery."], "wrong": ["Automatic deletion of files.", "Renaming files.", "Creating backup copies of files.", "Archiving files.", "Encryption of files."], "id": 211}, {"module": 2, "type": 3, "q": "What are the methods of memory management?", "correct": ["Partitioning.", "Stack.", "Block management."], "wrong": ["Virtual memory.", "Caching.", "Hard disk.", "Dynamic memory.", "Backup memory."], "id": 212}, {"module": 2, "type": 3, "q": "What are the advantages of the multi-user mode?", "correct": ["Efficient allocation of resources.", "Participation of several users.", "High performance."], "wrong": ["Protection of personal files.", "Executing only one task.", "Ease of connecting to a network.", "Data encryption.", "Improvement of the user interface."], "id": 213}, {"module": 2, "type": 3, "q": "What are the table management mechanisms of operating systems?", "correct": ["Process table.", "File table.", "Memory table."], "wrong": ["User table.", "Traffic table.", "Disk table.", "Work table.", "Data table."], "id": 214}, {"module": 2, "type": 3, "q": "What is the security architecture of operating systems?", "correct": ["Identification and authentication.", "Granting access (access levels).", "Data encryption."], "wrong": ["Backup copy of the file system.", "Antivirus programs.", "User interface.", "System updates.", "Network monitoring."], "id": 215}];
+
+    const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+    const STORAGE_KEYS = {
+      BOOKMARKS: 'os_m1m2_bookmarks_v1',
+      MISTAKES: 'os_m1m2_mistakes_v1'
+    };
+
+    // =========================================================================
+    // 2. UTILITY FUNCTIONS
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareQuestion(raw, shuffleOptions = true) {
+      const all = [
+        ...raw.correct.map(text => ({ text, isCorrect: true })),
+        ...raw.wrong.map(text => ({ text, isCorrect: false }))
+      ];
+      return {
+        id: raw.id,
+        module: raw.module,
+        type: raw.type,
+        q: raw.q,
+        options: shuffleOptions ? shuffleArray(all) : all
+      };
+    }
+
+    function isSelectionExactCorrect(item, selectedIndices) {
+      if (!selectedIndices || selectedIndices.length === 0) return false;
+      const correctIndices = item.options
+        .map((opt, idx) => (opt.isCorrect ? idx : -1))
+        .filter(idx => idx !== -1);
+      if (selectedIndices.length !== correctIndices.length) return false;
+      return correctIndices.every(idx => selectedIndices.includes(idx));
+    }
+
+    function renderModuleBadge(mod) {
+      if (mod === 1) {
+        return `<span class="inline-flex items-center px-2 py-1 rounded-lg text-xs font-bold bg-gray-100 text-[#111827] border border-[#E5E7EB]">1-модуль</span>`;
+      }
+      return `<span class="inline-flex items-center px-2 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">2-модуль</span>`;
+    }
+
+    function renderTypeBadge(type) {
+      if (type === 1) {
+        return `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 text-[#2563EB] border border-blue-200">1 дұрыс жауап</span>`;
+      }
+      if (type === 2) {
+        return `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">2 дұрыс жауапты таңдаңыз</span>`;
+      }
+      return `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-[#FFFBEB] text-[#D97706] border border-amber-200">3 дұрыс жауапты таңдаңыз</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatTime(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function loadStorage(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val ? JSON.parse(val) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        console.warn('localStorage error:', e);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2200);
+    }
+
+    function showModal({ title, message, confirmText = 'Растау', onConfirm }) {
+      const overlay = document.getElementById('modalOverlay');
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      const confirmBtn = document.getElementById('modalConfirmBtn');
+      const cancelBtn = document.getElementById('modalCancelBtn');
+      confirmBtn.textContent = confirmText;
+
+      const close = () => {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+      };
+
+      confirmBtn.onclick = () => {
+        close();
+        if (onConfirm) onConfirm();
+      };
+      cancelBtn.onclick = close;
+      overlay.onclick = (e) => {
+        if (e.target === overlay) close();
+      };
+
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    // =========================================================================
+    // 3. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      activeTab: 'practice',
+      bookmarks: new Set(loadStorage(STORAGE_KEYS.BOOKMARKS, [])),
+      savedMistakes: new Set(loadStorage(STORAGE_KEYS.MISTAKES, [])),
+
+      practice: {
+        moduleFilter: 'all', // 'all' | '1' | '2'
+        filter: 'all',       // 'all' | 'multi' | 'type1' | 'type2' | 'type3' | 'bookmarks'
+        shuffleQuestions: false,
+        shuffleVariants: true,
+        queue: [],
+        currentIndex: 0,
+        selections: {},
+        checked: {},
+        showGrid: true
+      },
+
+      exam: {
+        phase: 'setup',
+        moduleFilter: 'all', // 'all' | '1' | '2'
+        pool: 'all',         // 'all' | 'multi' | 'type1' | 'mixed'
+        count: 30,
+        minutes: 40,
+        queue: [],
+        currentIndex: 0,
+        selections: {},
+        showGrid: true,
+        startTime: null,
+        elapsedSeconds: 0,
+        remainingSeconds: 0,
+        timerId: null,
+        reviewFilter: 'all',
+        lastMissedIds: []
+      },
+
+      mistakes: {
+        sourceLabel: 'Барлық сақталған қателер',
+        queue: [],
+        selected: [],
+        checked: false,
+        totalStarted: 0,
+        resolvedCount: 0,
+        isExamDrill: false
+      },
+
+      bank: {
+        moduleFilter: 'all', // 'all' | '1' | '2'
+        search: '',
+        filter: 'all',
+        hideAnswers: false,
+        revealedIds: new Set()
+      }
+    };
+
+    // =========================================================================
+    // 4. BOOKMARKS & MISTAKES PERSISTENCE
+    // =========================================================================
+    function persistMistakes() {
+      saveStorage(STORAGE_KEYS.MISTAKES, Array.from(state.savedMistakes));
+      updateMistakesBadge();
+    }
+
+    function addMistakeId(id) {
+      state.savedMistakes.add(id);
+      persistMistakes();
+    }
+
+    function removeMistakeId(id) {
+      state.savedMistakes.delete(id);
+      persistMistakes();
+    }
+
+    function updateMistakesBadge() {
+      const badge = document.getElementById('mistakesNavBadge');
+      const count = state.savedMistakes.size;
+      if (count > 0) {
+        badge.textContent = count;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function toggleBookmark(id) {
+      if (state.bookmarks.has(id)) {
+        state.bookmarks.delete(id);
+        showToast('Қиын сұрақтардан алынды');
+      } else {
+        state.bookmarks.add(id);
+        showToast('Қиын сұрақтарға сақталды ★');
+      }
+      saveStorage(STORAGE_KEYS.BOOKMARKS, Array.from(state.bookmarks));
+      render();
+    }
+
+    // =========================================================================
+    // 5. FILTERING HELPERS
+    // =========================================================================
+    function getByModule(modFilter) {
+      if (modFilter === '1') return RAW_QUESTIONS.filter(q => q.module === 1);
+      if (modFilter === '2') return RAW_QUESTIONS.filter(q => q.module === 2);
+      return [...RAW_QUESTIONS];
+    }
+
+    function getFilteredRawQuestions(filterKey, modFilter = 'all') {
+      const base = getByModule(modFilter);
+      if (filterKey === 'multi') return base.filter(q => q.type === 2 || q.type === 3);
+      if (filterKey === 'type1') return base.filter(q => q.type === 1);
+      if (filterKey === 'type2') return base.filter(q => q.type === 2);
+      if (filterKey === 'type3') return base.filter(q => q.type === 3);
+      if (filterKey === 'bookmarks') return base.filter(q => state.bookmarks.has(q.id));
+      return base;
+    }
+
+    // =========================================================================
+    // 6. PRACTICE MODE ("ДАЙЫНДЫҚ")
+    // =========================================================================
+    function initPractice() {
+      const p = state.practice;
+      const source = getFilteredRawQuestions(p.filter, p.moduleFilter);
+      const list = p.shuffleQuestions ? shuffleArray(source) : source;
+      p.queue = list.map(q => prepareQuestion(q, p.shuffleVariants));
+      p.currentIndex = 0;
+      p.selections = {};
+      p.checked = {};
+    }
+
+    function handlePracticeOptionClick(optIdx) {
+      const p = state.practice;
+      if (p.checked[p.currentIndex]) return;
+      const item = p.queue[p.currentIndex];
+      if (!item) return;
+
+      if (item.type === 1) {
+        p.selections[p.currentIndex] = [optIdx];
+        p.checked[p.currentIndex] = true;
+        if (!isSelectionExactCorrect(item, [optIdx])) {
+          addMistakeId(item.id);
+        }
+        render();
+      } else {
+        const curr = p.selections[p.currentIndex] ? [...p.selections[p.currentIndex]] : [];
+        const pos = curr.indexOf(optIdx);
+        if (pos >= 0) curr.splice(pos, 1);
+        else curr.push(optIdx);
+        p.selections[p.currentIndex] = curr;
+        render();
+      }
+    }
+
+    function checkPracticeMultiAnswer() {
+      const p = state.practice;
+      if (p.checked[p.currentIndex]) return;
+      const item = p.queue[p.currentIndex];
+      const sel = p.selections[p.currentIndex] || [];
+      if (sel.length === 0) {
+        showToast('Алдымен жауап нұсқаларын таңдаңыз');
+        return;
+      }
+      p.checked[p.currentIndex] = true;
+      if (!isSelectionExactCorrect(item, sel)) {
+        addMistakeId(item.id);
+      }
+      render();
+    }
+
+    function renderPractice() {
+      const p = state.practice;
+      const modBase = getByModule(p.moduleFilter);
+      const cAll = modBase.length;
+      const cMulti = modBase.filter(q => q.type > 1).length;
+      const c1 = modBase.filter(q => q.type === 1).length;
+      const c2 = modBase.filter(q => q.type === 2).length;
+      const c3 = modBase.filter(q => q.type === 3).length;
+      const cBm = modBase.filter(q => state.bookmarks.has(q.id)).length;
+
+      const modTabs = [
+        { key: 'all', label: 'Барлық модуль (215)' },
+        { key: '1', label: '1-модуль (124)' },
+        { key: '2', label: '2-модуль (91)' }
+      ];
+
+      const filters = [
+        { key: 'all', label: `Барлығы (${cAll})` },
+        { key: 'multi', label: `Тек 2–3 жауапты (${cMulti})` },
+        { key: 'type1', label: `1 жауапты (${c1})` },
+        { key: 'type2', label: `2 жауапты (${c2})` },
+        { key: 'type3', label: `3 жауапты (${c3})` },
+        { key: 'bookmarks', label: `Қиын сұрақтар ★ (${cBm})` }
+      ];
+
+      const checkedCount = Object.keys(p.checked).length;
+      const progressPct = p.queue.length ? Math.round((checkedCount / p.queue.length) * 100) : 0;
+
+      return `
+        <div class="space-y-5">
+          <!-- Filter & Controls Card -->
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-4 sm:p-5 space-y-4">
+            <!-- Module Selector -->
+            <div class="flex flex-wrap gap-2 pb-3 border-b border-[#E5E7EB]">
+              ${modTabs.map(m => `
+                <button type="button" onclick="setPracticeModule('${m.key}')"
+                  class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition-colors ${p.moduleFilter === m.key
+                    ? 'bg-[#111827] text-white border-[#111827]'
+                    : 'bg-white text-[#4B5563] border-[#E5E7EB] hover:bg-gray-50 hover:text-[#111827]'}">
+                  ${m.label}
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Type Selector -->
+            <div class="flex flex-wrap gap-2">
+              ${filters.map(f => `
+                <button type="button" onclick="setPracticeFilter('${f.key}')"
+                  class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-colors ${p.filter === f.key
+                    ? 'bg-[#2563EB] text-white border-[#2563EB]'
+                    : 'bg-white text-[#4B5563] border-[#E5E7EB] hover:bg-gray-50 hover:text-[#111827]'}">
+                  ${f.label}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#E5E7EB]">
+              <div class="flex flex-wrap items-center gap-4">
+                <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#111827] cursor-pointer">
+                  <input type="checkbox" ${p.shuffleQuestions ? 'checked' : ''} onchange="togglePracticeShuffleQ(this.checked)"
+                    class="w-4 h-4 rounded border-[#E5E7EB] text-[#2563EB] focus:ring-[#2563EB]" />
+                  <span>Сұрақтарды араластыру</span>
+                </label>
+                <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#111827] cursor-pointer">
+                  <input type="checkbox" ${p.shuffleVariants ? 'checked' : ''} onchange="togglePracticeShuffleV(this.checked)"
+                    class="w-4 h-4 rounded border-[#E5E7EB] text-[#2563EB] focus:ring-[#2563EB]" />
+                  <span>Нұсқаларды араластыру</span>
+                </label>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="togglePracticeGrid()"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#E5E7EB] text-[#111827] hover:bg-gray-50 transition-colors">
+                  ${p.showGrid ? 'Навигаторды жасыру' : 'Навигатор'}
+                </button>
+                <button type="button" onclick="initPractice(); render();"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#E5E7EB] text-[#111827] hover:bg-gray-50 transition-colors">
+                  Қайта бастау
+                </button>
+              </div>
+            </div>
+
+            ${p.queue.length > 0 ? `
+              <div>
+                <div class="flex items-center justify-between text-xs text-[#4B5563] mb-1.5">
+                  <span>Сұрақ ${p.currentIndex + 1} / ${p.queue.length}</span>
+                  <span>Тексерілді: ${checkedCount} (${progressPct}%)</span>
+                </div>
+                <div class="h-1.5 w-full bg-[#E5E7EB] rounded-full overflow-hidden">
+                  <div class="h-full bg-[#2563EB] rounded-full transition-all duration-200" style="width: ${progressPct}%"></div>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          ${p.queue.length === 0 ? `
+            <div class="bg-white border border-[#E5E7EB] rounded-2xl p-10 text-center">
+              <p class="text-sm text-[#4B5563] mb-4">Бұл бөлімде сұрақтар жоқ. Қиын сұрақтарды ★ белгісімен сақтаңыз.</p>
+              <button type="button" onclick="setPracticeFilter('all')"
+                class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-[#2563EB] hover:bg-blue-700">
+                Барлық сұрақтарға оралу
+              </button>
+            </div>
+          ` : `
+            ${renderPracticeCard()}
+            ${p.showGrid ? renderPracticeNavigator() : ''}
+          `}
+        </div>
+      `;
+    }
+
+    function renderPracticeCard() {
+      const p = state.practice;
+      const item = p.queue[p.currentIndex];
+      const selected = p.selections[p.currentIndex] || [];
+      const isChecked = !!p.checked[p.currentIndex];
+      const isCorrect = isChecked && isSelectionExactCorrect(item, selected);
+      const isBookmarked = state.bookmarks.has(item.id);
+
+      return `
+        <div class="bg-white border border-[#E5E7EB] rounded-2xl p-5 sm:p-7 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-[#4B5563]">#${item.id}</span>
+              ${renderModuleBadge(item.module)}
+              ${renderTypeBadge(item.type)}
+            </div>
+            <button type="button" onclick="toggleBookmark(${item.id})"
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${isBookmarked
+                ? 'border-[#D97706] bg-[#FFFBEB] text-[#D97706]'
+                : 'border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-gray-50'}">
+              ${isBookmarked ? '★ Қиын сұрақта' : '☆ Қиын сұраққа қосу'}
+            </button>
+          </div>
+
+          <h2 class="text-base sm:text-lg font-bold text-[#111827] leading-snug mb-5">
+            ${escapeHtml(item.q)}
+          </h2>
+
+          ${item.type > 1 && !isChecked ? `
+            <div class="mb-3 text-xs font-semibold text-[#4B5563]">
+              Таңдалды: <span class="${selected.length === item.type ? 'text-[#16A34A]' : 'text-[#2563EB]'} font-bold">${selected.length} / ${item.type}</span>
+            </div>
+          ` : ''}
+
+          <div class="space-y-2.5">
+            ${item.options.map((opt, idx) => renderOptionButton({
+              opt,
+              idx,
+              type: item.type,
+              isSelected: selected.includes(idx),
+              isChecked,
+              onClickAttr: `handlePracticeOptionClick(${idx})`
+            })).join('')}
+          </div>
+
+          ${item.type > 1 && !isChecked ? `
+            <div class="mt-5">
+              <button type="button" onclick="checkPracticeMultiAnswer()"
+                class="w-full sm:w-auto px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-[#2563EB] hover:bg-blue-700 transition-colors">
+                Жауапты тексеру
+              </button>
+            </div>
+          ` : ''}
+
+          ${isChecked ? `
+            <div class="mt-5 p-3.5 rounded-xl border text-sm font-semibold flex flex-wrap items-center justify-between gap-2 ${isCorrect
+              ? 'bg-[#F0FDF4] border-[#16A34A]/40 text-[#16A34A]'
+              : 'bg-[#FEF2F2] border-[#DC2626]/40 text-[#DC2626]'}">
+              <span>${isCorrect ? '✓ Барлық дұрыс жауаптар дәл таңдалды!' : '✕ Қате. Дұрыс жауаптар жасыл түспен белгіленді.'}</span>
+              ${!isCorrect ? '<span class="text-xs px-2.5 py-1 rounded-full bg-white border border-[#DC2626]/30 text-[#DC2626]">Қатемен жұмысқа қосылды</span>' : ''}
+            </div>
+          ` : ''}
+
+          <div class="mt-6 pt-5 border-t border-[#E5E7EB] flex items-center justify-between gap-3">
+            <button type="button" onclick="practicePrev()" ${p.currentIndex === 0 ? 'disabled' : ''}
+              class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-[#E5E7EB] bg-white text-[#111827] hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+              ← Артқа
+            </button>
+            <button type="button" onclick="practiceNext()" ${p.currentIndex === p.queue.length - 1 ? 'disabled' : ''}
+              class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#2563EB] hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+              Келесі →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOptionButton({ opt, idx, type, isSelected, isChecked, onClickAttr }) {
+      let btnCls = 'border-[#E5E7EB] bg-white hover:bg-gray-50';
+      let indicator = '';
+      let rightLabel = '';
+
+      if (!isChecked) {
+        if (isSelected) {
+          btnCls = 'border-[#2563EB] bg-blue-50/40 ring-1 ring-[#2563EB]';
+        }
+        if (type === 1) {
+          indicator = `<span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 border ${isSelected ? 'bg-[#2563EB] text-white border-[#2563EB]' : 'bg-white text-[#4B5563] border-[#E5E7EB]'}">${LETTERS[idx]}</span>`;
+        } else {
+          indicator = `<span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold shrink-0 border ${isSelected ? 'bg-[#2563EB] text-white border-[#2563EB]' : 'bg-white text-transparent border-gray-300'}">✓</span>`;
+        }
+      } else {
+        if (opt.isCorrect && isSelected) {
+          btnCls = 'border-[#16A34A] bg-[#F0FDF4] ring-1 ring-[#16A34A]';
+          indicator = `<span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold shrink-0 bg-[#16A34A] text-white">✓</span>`;
+        } else if (!opt.isCorrect && isSelected) {
+          btnCls = 'border-[#DC2626] bg-[#FEF2F2] ring-1 ring-[#DC2626]';
+          indicator = `<span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold shrink-0 bg-[#DC2626] text-white">✕</span>`;
+        } else if (opt.isCorrect && !isSelected) {
+          btnCls = 'border-2 border-[#16A34A] bg-white';
+          indicator = `<span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold shrink-0 border border-[#16A34A] text-[#16A34A] bg-[#F0FDF4]">✓</span>`;
+          rightLabel = `<span class="text-xs font-bold text-[#16A34A] bg-[#F0FDF4] px-2 py-0.5 rounded-md border border-[#16A34A]/30 shrink-0">Дұрыс жауап</span>`;
+        } else {
+          btnCls = 'border-[#E5E7EB] bg-white opacity-55';
+          indicator = `<span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold shrink-0 border border-[#E5E7EB] text-[#4B5563]">${LETTERS[idx]}</span>`;
+        }
+      }
+
+      return `
+        <button type="button" onclick="${onClickAttr}" ${isChecked ? 'disabled' : ''}
+          class="w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between gap-3 ${btnCls}">
+          <div class="flex items-center gap-3 min-w-0">
+            ${indicator}
+            <span class="text-sm sm:text-[15px] font-medium text-[#111827] leading-snug">${escapeHtml(opt.text)}</span>
+          </div>
+          ${rightLabel}
+        </button>
+      `;
+    }
+
+    function renderPracticeNavigator() {
+      const p = state.practice;
+      return `
+        <div class="bg-white border border-[#E5E7EB] rounded-2xl p-4 sm:p-5">
+          <div class="text-xs font-bold text-[#4B5563] mb-3">Сұрақтар навигаторы</div>
+          <div class="grid grid-cols-8 sm:grid-cols-12 gap-1.5">
+            ${p.queue.map((item, idx) => {
+              const isChecked = !!p.checked[idx];
+              const isCorrect = isChecked && isSelectionExactCorrect(item, p.selections[idx] || []);
+              let cls = 'bg-white text-[#111827] border-[#E5E7EB] hover:bg-gray-50';
+              if (isChecked) {
+                cls = isCorrect
+                  ? 'bg-[#F0FDF4] text-[#16A34A] border-[#16A34A]'
+                  : 'bg-[#FEF2F2] text-[#DC2626] border-[#DC2626]';
+              }
+              if (idx === p.currentIndex) cls += ' ring-2 ring-[#2563EB] ring-offset-1';
+              return `
+                <button type="button" onclick="goToPracticeIndex(${idx})"
+                  class="h-8 rounded-lg border text-xs font-bold transition-all ${cls}">
+                  ${idx + 1}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function setPracticeModule(m) { state.practice.moduleFilter = m; initPractice(); render(); }
+    function setPracticeFilter(f) { state.practice.filter = f; initPractice(); render(); }
+    function togglePracticeShuffleQ(v) { state.practice.shuffleQuestions = v; initPractice(); render(); }
+    function togglePracticeShuffleV(v) { state.practice.shuffleVariants = v; initPractice(); render(); }
+    function togglePracticeGrid() { state.practice.showGrid = !state.practice.showGrid; render(); }
+    function practicePrev() { if (state.practice.currentIndex > 0) { state.practice.currentIndex--; render(); } }
+    function practiceNext() { if (state.practice.currentIndex < state.practice.queue.length - 1) { state.practice.currentIndex++; render(); } }
+    function goToPracticeIndex(i) { state.practice.currentIndex = i; render(); }
+
+    // =========================================================================
+    // 7. EXAM MODE ("ЕМТИХАН")
+    // =========================================================================
+    function buildExamQueue() {
+      const e = state.exam;
+      const modBase = getByModule(e.moduleFilter);
+      if (e.pool === 'mixed') {
+        const p1 = shuffleArray(modBase.filter(q => q.type === 1)).slice(0, 20);
+        const p2 = shuffleArray(modBase.filter(q => q.type === 2)).slice(0, 10);
+        const p3 = shuffleArray(modBase.filter(q => q.type === 3)).slice(0, 10);
+        return shuffleArray([...p1, ...p2, ...p3]).map(q => prepareQuestion(q, true));
+      }
+      const poolList = getFilteredRawQuestions(e.pool, e.moduleFilter);
+      const shuffled = shuffleArray(poolList);
+      const limit = e.count === 'all' ? shuffled.length : Math.min(e.count, shuffled.length);
+      return shuffled.slice(0, limit).map(q => prepareQuestion(q, true));
+    }
+
+    function startExam() {
+      const e = state.exam;
+      e.queue = buildExamQueue();
+      e.currentIndex = 0;
+      e.selections = {};
+      e.showGrid = true;
+      e.phase = 'running';
+      e.startTime = Date.now();
+      e.elapsedSeconds = 0;
+      e.remainingSeconds = e.minutes * 60;
+      e.reviewFilter = 'all';
+      e.lastMissedIds = [];
+
+      clearInterval(e.timerId);
+      e.timerId = setInterval(() => {
+        e.elapsedSeconds = Math.floor((Date.now() - e.startTime) / 1000);
+        if (e.minutes > 0) {
+          e.remainingSeconds = Math.max(0, e.minutes * 60 - e.elapsedSeconds);
+          const el = document.getElementById('examTimerDisplay');
+          if (el) {
+            el.textContent = formatTime(e.remainingSeconds);
+            if (e.remainingSeconds <= 60) el.classList.add('text-[#DC2626]');
+          }
+          if (e.remainingSeconds <= 0) finishExam(true);
+        }
+      }, 1000);
+
+      render();
+    }
+
+    function handleExamOptionClick(optIdx) {
+      const e = state.exam;
+      const item = e.queue[e.currentIndex];
+      if (!item) return;
+
+      if (item.type === 1) {
+        e.selections[e.currentIndex] = [optIdx];
+      } else {
+        const curr = e.selections[e.currentIndex] ? [...e.selections[e.currentIndex]] : [];
+        const pos = curr.indexOf(optIdx);
+        if (pos >= 0) curr.splice(pos, 1);
+        else curr.push(optIdx);
+        if (curr.length === 0) delete e.selections[e.currentIndex];
+        else e.selections[e.currentIndex] = curr;
+      }
+      render();
+    }
+
+    function requestFinishExam() {
+      const e = state.exam;
+      const answeredCount = Object.keys(e.selections).filter(k => (e.selections[k] || []).length > 0).length;
+      const unanswered = e.queue.length - answeredCount;
+      showModal({
+        title: 'Емтиханды аяқтау',
+        message: unanswered > 0
+          ? `Сізде жауап берілмеген ${unanswered} сұрақ қалды. Емтиханды аяқтап, нәтижені көргіңіз келе ме?`
+          : 'Барлық сұрақтарға жауап берілді. Емтиханды аяқтауды растайсыз ба?',
+        confirmText: 'Аяқтау',
+        onConfirm: () => finishExam(false)
+      });
+    }
+
+    function finishExam(autoSubmitted = false) {
+      const e = state.exam;
+      clearInterval(e.timerId);
+      e.timerId = null;
+      e.elapsedSeconds = e.startTime ? Math.floor((Date.now() - e.startTime) / 1000) : 0;
+      e.phase = 'results';
+
+      const missedIds = [];
+      e.queue.forEach((item, idx) => {
+        const sel = e.selections[idx] || [];
+        if (!isSelectionExactCorrect(item, sel)) {
+          missedIds.push(item.id);
+          state.savedMistakes.add(item.id);
+        }
+      });
+
+      e.lastMissedIds = missedIds;
+      persistMistakes();
+
+      if (autoSubmitted) showToast('Уақыт аяқталды! Емтихан автоматты түрде аяқталды.');
+      render();
+    }
+
+    function renderExam() {
+      if (state.exam.phase === 'setup') return renderExamSetup();
+      if (state.exam.phase === 'running') return renderExamRunning();
+      return renderExamResults();
+    }
+
+    function renderExamSetup() {
+      const e = state.exam;
+      const modBase = getByModule(e.moduleFilter);
+      const cAll = modBase.length;
+      const cMulti = modBase.filter(q => q.type > 1).length;
+      const c1 = modBase.filter(q => q.type === 1).length;
+
+      const modTabs = [
+        { key: 'all', label: 'Барлық модуль (215)' },
+        { key: '1', label: '1-модуль (124)' },
+        { key: '2', label: '2-модуль (91)' }
+      ];
+
+      const pools = [
+        { key: 'all', label: `Барлық сұрақтар (${cAll})` },
+        { key: 'multi', label: `Тек 2–3 жауапты (${cMulti})` },
+        { key: 'type1', label: `Тек 1 жауапты (${c1})` },
+        { key: 'mixed', label: 'Аралас емтихан (20+10+10)' }
+      ];
+
+      return `
+        <div class="bg-white border border-[#E5E7EB] rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div class="mb-6">
+            <h2 class="text-xl sm:text-2xl font-bold text-[#111827]">Емтихан режимі</h2>
+            <p class="text-sm text-[#4B5563] mt-1">
+              Модульді, сұрақтар жинағын, санын және уақытты таңдап, нақты емтихан тапсырыңыз.
+            </p>
+          </div>
+
+          <!-- Module Selector -->
+          <div class="mb-6">
+            <label class="block text-sm font-semibold text-[#111827] mb-2.5">Модуль</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              ${modTabs.map(m => `
+                <button type="button" onclick="setExamModule('${m.key}')"
+                  class="py-2.5 px-4 rounded-xl text-sm font-bold border transition-colors ${e.moduleFilter === m.key
+                    ? 'border-[#111827] bg-[#111827] text-white'
+                    : 'border-[#E5E7EB] bg-white text-[#111827] hover:bg-gray-50'}">
+                  ${m.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Pool Selector -->
+          <div class="mb-6">
+            <label class="block text-sm font-semibold text-[#111827] mb-2.5">Сұрақтар жинағы</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${pools.map(p => `
+                <button type="button" onclick="setExamPool('${p.key}')"
+                  class="py-3 px-4 rounded-xl text-sm font-semibold border text-left transition-colors ${e.pool === p.key
+                    ? 'border-[#2563EB] bg-[#2563EB] text-white'
+                    : 'border-[#E5E7EB] bg-white text-[#111827] hover:bg-gray-50'}">
+                  ${p.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Count Selector -->
+          ${e.pool !== 'mixed' ? `
+            <div class="mb-6">
+              <label class="block text-sm font-semibold text-[#111827] mb-2.5">Сұрақтар саны</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                ${[20, 30, 40, 'all'].map(cnt => `
+                  <button type="button" onclick="setExamCount(${cnt === 'all' ? `'all'` : cnt})"
+                    class="py-2.5 px-3 rounded-xl text-sm font-semibold border transition-colors ${e.count === cnt
+                      ? 'border-[#2563EB] bg-[#2563EB] text-white'
+                      : 'border-[#E5E7EB] bg-white text-[#111827] hover:bg-gray-50'}">
+                    ${cnt === 'all' ? 'Барлығы' : `${cnt} сұрақ`}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          ` : `
+            <div class="mb-6 p-3.5 rounded-xl border border-[#E5E7EB] bg-white text-xs sm:text-sm text-[#4B5563]">
+              Аралас емтихан: <strong class="text-[#111827]">20</strong> бір жауапты + <strong class="text-[#111827]">10</strong> екі жауапты + <strong class="text-[#111827]">10</strong> үш жауапты = <strong class="text-[#111827]">40 сұрақ</strong>.
+            </div>
+          `}
+
+          <!-- Timer Selector -->
+          <div class="mb-7">
+            <label class="block text-sm font-semibold text-[#111827] mb-2.5">Уақыт шектеуі</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              ${[{ m: 20, l: '20 мин' }, { m: 40, l: '40 мин' }, { m: 60, l: '60 мин' }, { m: 0, l: 'Уақытсыз' }].map(opt => `
+                <button type="button" onclick="setExamMinutes(${opt.m})"
+                  class="py-2.5 px-3 rounded-xl text-sm font-semibold border transition-colors ${e.minutes === opt.m
+                    ? 'border-[#2563EB] bg-[#2563EB] text-white'
+                    : 'border-[#E5E7EB] bg-white text-[#111827] hover:bg-gray-50'}">
+                  ${opt.l}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <button type="button" onclick="startExam()"
+            class="w-full py-3.5 px-6 rounded-xl text-base font-bold text-white bg-[#2563EB] hover:bg-blue-700 transition-colors">
+            Емтиханды бастау
+          </button>
+        </div>
+      `;
+    }
+
+    function renderExamRunning() {
+      const e = state.exam;
+      const item = e.queue[e.currentIndex];
+      const selected = e.selections[e.currentIndex] || [];
+      const answeredCount = Object.keys(e.selections).filter(k => (e.selections[k] || []).length > 0).length;
+      const progressPct = Math.round(((e.currentIndex + 1) / e.queue.length) * 100);
+
+      return `
+        <div class="space-y-5">
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <div class="flex items-center gap-3">
+                <span class="text-sm font-bold text-[#111827]">${e.currentIndex + 1} / ${e.queue.length}</span>
+                <span class="text-xs text-[#4B5563]">Жауап берілді: ${answeredCount}</span>
+                ${e.minutes > 0 ? `
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[#E5E7EB] text-xs font-mono font-bold text-[#111827]">
+                    ⏱ <span id="examTimerDisplay">${formatTime(e.remainingSeconds)}</span>
+                  </span>
+                ` : ''}
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleExamGrid()"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#E5E7EB] text-[#111827] hover:bg-gray-50 transition-colors">
+                  ${e.showGrid ? 'Навигаторды жасыру' : 'Навигатор'}
+                </button>
+                <button type="button" onclick="requestFinishExam()"
+                  class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-[#2563EB] hover:bg-blue-700 transition-colors">
+                  Емтиханды аяқтау
+                </button>
+              </div>
+            </div>
+            <div class="h-1.5 w-full bg-[#E5E7EB] rounded-full overflow-hidden">
+              <div class="h-full bg-[#2563EB] rounded-full transition-all duration-200" style="width: ${progressPct}%"></div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-5 sm:p-7 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2">
+                ${renderModuleBadge(item.module)}
+                ${renderTypeBadge(item.type)}
+              </div>
+              ${item.type > 1 ? `
+                <span class="text-xs font-semibold text-[#4B5563]">
+                  Таңдалды: <strong class="${selected.length === item.type ? 'text-[#16A34A]' : 'text-[#2563EB]'}">${selected.length} / ${item.type}</strong>
+                </span>
+              ` : ''}
+            </div>
+
+            <h2 class="text-base sm:text-lg font-bold text-[#111827] leading-snug mb-5">
+              ${escapeHtml(item.q)}
+            </h2>
+
+            <div class="space-y-2.5">
+              ${item.options.map((opt, idx) => renderOptionButton({
+                opt,
+                idx,
+                type: item.type,
+                isSelected: selected.includes(idx),
+                isChecked: false,
+                onClickAttr: `handleExamOptionClick(${idx})`
+              })).join('')}
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-[#E5E7EB] flex items-center justify-between gap-3">
+              <button type="button" onclick="examPrev()" ${e.currentIndex === 0 ? 'disabled' : ''}
+                class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-[#E5E7EB] bg-white text-[#111827] hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+                ← Артқа
+              </button>
+              ${e.currentIndex < e.queue.length - 1 ? `
+                <button type="button" onclick="examNext()"
+                  class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#2563EB] hover:bg-blue-700 transition-colors">
+                  Келесі →
+                </button>
+              ` : `
+                <button type="button" onclick="requestFinishExam()"
+                  class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#16A34A] hover:bg-green-700 transition-colors">
+                  Емтиханды аяқтау
+                </button>
+              `}
+            </div>
+          </div>
+
+          ${e.showGrid ? `
+            <div class="bg-white border border-[#E5E7EB] rounded-2xl p-4 sm:p-5">
+              <div class="text-xs font-bold text-[#4B5563] mb-3">Сұрақтар навигаторы</div>
+              <div class="grid grid-cols-8 sm:grid-cols-12 gap-1.5">
+                ${e.queue.map((_, idx) => {
+                  const hasAns = (e.selections[idx] || []).length > 0;
+                  let cls = hasAns
+                    ? 'bg-[#2563EB] text-white border-[#2563EB]'
+                    : 'bg-white text-[#111827] border-[#E5E7EB] hover:bg-gray-50';
+                  if (idx === e.currentIndex) cls += ' ring-2 ring-[#2563EB] ring-offset-1';
+                  return `
+                    <button type="button" onclick="goToExamIndex(${idx})"
+                      class="h-8 rounded-lg border text-xs font-bold transition-all ${cls}">
+                      ${idx + 1}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderExamResults() {
+      const e = state.exam;
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unansweredCount = 0;
+      const byType = { 1: { c: 0, t: 0 }, 2: { c: 0, t: 0 }, 3: { c: 0, t: 0 } };
+
+      const reviewItems = e.queue.map((item, idx) => {
+        const sel = e.selections[idx] || [];
+        const isUnanswered = sel.length === 0;
+        const isCorrect = !isUnanswered && isSelectionExactCorrect(item, sel);
+        byType[item.type].t++;
+        if (isCorrect) {
+          correctCount++;
+          byType[item.type].c++;
+        } else if (isUnanswered) {
+          unansweredCount++;
+        } else {
+          wrongCount++;
+        }
+        return { item, idx, sel, isCorrect, isUnanswered };
+      });
+
+      const total = e.queue.length;
+      const pct = Math.round((correctCount / total) * 100);
+      const totalMistakes = wrongCount + unansweredCount;
+
+      const filteredReview = reviewItems.filter(r => {
+        if (e.reviewFilter === 'wrong') return !r.isCorrect;
+        if (e.reviewFilter === 'correct') return r.isCorrect;
+        return true;
+      });
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+              <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#111827]">Нәтиже: ${pct}%</h2>
+                <p class="text-sm text-[#4B5563] mt-1">
+                  Кеткен уақыт: <strong class="text-[#111827]">${formatTime(e.elapsedSeconds)}</strong>
+                </p>
+              </div>
+              <button type="button" onclick="resetExamToSetup()"
+                class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-[#E5E7EB] bg-white text-[#111827] hover:bg-gray-50 transition-colors">
+                Жаңа емтихан
+              </button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 mb-5">
+              <div class="p-3.5 rounded-xl border border-[#16A34A]/30 bg-[#F0FDF4] text-center">
+                <div class="text-xl sm:text-2xl font-extrabold text-[#16A34A]">${correctCount}</div>
+                <div class="text-xs font-semibold text-[#16A34A]">Дұрыс</div>
+              </div>
+              <div class="p-3.5 rounded-xl border border-[#DC2626]/30 bg-[#FEF2F2] text-center">
+                <div class="text-xl sm:text-2xl font-extrabold text-[#DC2626]">${wrongCount}</div>
+                <div class="text-xs font-semibold text-[#DC2626]">Қате</div>
+              </div>
+              <div class="p-3.5 rounded-xl border border-[#E5E7EB] bg-white text-center">
+                <div class="text-xl sm:text-2xl font-extrabold text-[#4B5563]">${unansweredCount}</div>
+                <div class="text-xs font-semibold text-[#4B5563]">Жауапсыз</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-6">
+              ${[1, 2, 3].filter(t => byType[t].t > 0).map(t => `
+                <div class="px-3.5 py-2.5 rounded-xl border border-[#E5E7EB] bg-white flex items-center justify-between text-xs sm:text-sm">
+                  <span class="font-medium text-[#4B5563]">${t} жауапты:</span>
+                  <span class="font-bold text-[#111827]">${byType[t].c} / ${byType[t].t}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            ${totalMistakes > 0 ? `
+              <div class="p-5 rounded-xl border-2 border-[#DC2626]/30 bg-[#FEF2F2] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h3 class="text-base font-bold text-[#DC2626]">Қателерді бірден бекітіңіз</h3>
+                  <p class="text-xs sm:text-sm text-[#111827]/80 mt-0.5">
+                    Қате немесе жауапсыз қалған ${totalMistakes} сұрақ «Қатемен жұмыс» тізіміне сақталды.
+                  </p>
+                </div>
+                <button type="button" onclick="startExamMistakeDrill()"
+                  class="px-5 py-3 rounded-xl text-sm font-bold text-white bg-[#DC2626] hover:bg-red-700 transition-colors shrink-0">
+                  Қатемен жұмыс жасау (${totalMistakes} сұрақ)
+                </button>
+              </div>
+            ` : `
+              <div class="p-4 rounded-xl border border-[#16A34A]/30 bg-[#F0FDF4] text-center text-sm font-bold text-[#16A34A]">
+                Керемет! Барлық сұрақтарға дұрыс жауап бердіңіз!
+              </div>
+            `}
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="text-lg font-bold text-[#111827]">Толық талдау</h3>
+              <div class="inline-flex rounded-xl border border-[#E5E7EB] bg-white p-1 gap-1">
+                <button type="button" onclick="setExamReviewFilter('all')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${e.reviewFilter === 'all' ? 'bg-[#2563EB] text-white' : 'text-[#4B5563] hover:bg-gray-50'}">
+                  Барлығы (${total})
+                </button>
+                <button type="button" onclick="setExamReviewFilter('wrong')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${e.reviewFilter === 'wrong' ? 'bg-[#DC2626] text-white' : 'text-[#4B5563] hover:bg-gray-50'}">
+                  Тек қателер (${totalMistakes})
+                </button>
+                <button type="button" onclick="setExamReviewFilter('correct')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${e.reviewFilter === 'correct' ? 'bg-[#16A34A] text-white' : 'text-[#4B5563] hover:bg-gray-50'}">
+                  Тек дұрыстар (${correctCount})
+                </button>
+              </div>
+            </div>
+
+            ${filteredReview.map(({ item, idx, sel, isCorrect, isUnanswered }) => `
+              <div class="bg-white border ${isCorrect ? 'border-[#E5E7EB]' : 'border-[#DC2626]/40'} rounded-2xl p-5">
+                <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg border ${isCorrect
+                    ? 'bg-[#F0FDF4] text-[#16A34A] border-[#16A34A]/30'
+                    : 'bg-[#FEF2F2] text-[#DC2626] border-[#DC2626]/30'}">
+                    #${idx + 1} • ${isCorrect ? 'Дұрыс' : (isUnanswered ? 'Жауапсыз' : 'Қате')}
+                  </span>
+                  ${renderModuleBadge(item.module)}
+                  ${renderTypeBadge(item.type)}
+                </div>
+                <p class="text-sm sm:text-base font-bold text-[#111827] mb-3.5">${escapeHtml(item.q)}</p>
+                <div class="space-y-2">
+                  ${item.options.map((opt, oIdx) => renderOptionButton({
+                    opt,
+                    idx: oIdx,
+                    type: item.type,
+                    isSelected: sel.includes(oIdx),
+                    isChecked: true,
+                    onClickAttr: ''
+                  })).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function setExamModule(m) { state.exam.moduleFilter = m; render(); }
+    function setExamPool(p) { state.exam.pool = p; render(); }
+    function setExamCount(c) { state.exam.count = c; render(); }
+    function setExamMinutes(m) { state.exam.minutes = m; render(); }
+    function toggleExamGrid() { state.exam.showGrid = !state.exam.showGrid; render(); }
+    function examPrev() { if (state.exam.currentIndex > 0) { state.exam.currentIndex--; render(); } }
+    function examNext() { if (state.exam.currentIndex < state.exam.queue.length - 1) { state.exam.currentIndex++; render(); } }
+    function goToExamIndex(i) { state.exam.currentIndex = i; render(); }
+    function setExamReviewFilter(f) { state.exam.reviewFilter = f; render(); }
+    function resetExamToSetup() { state.exam.phase = 'setup'; render(); }
+
+    // =========================================================================
+    // 8. MISTAKES REVIEW MODE ("ҚАТЕМЕН ЖҰМЫС")
+    // =========================================================================
+    function initMistakeDrill(idsArray, label, isExamDrill = false) {
+      const uniqueIds = Array.from(new Set(idsArray));
+      const rawList = RAW_QUESTIONS.filter(q => uniqueIds.includes(q.id));
+      state.mistakes.queue = shuffleArray(rawList).map(q => prepareQuestion(q, true));
+      state.mistakes.selected = [];
+      state.mistakes.checked = false;
+      state.mistakes.sourceLabel = label;
+      state.mistakes.totalStarted = state.mistakes.queue.length;
+      state.mistakes.resolvedCount = 0;
+      state.mistakes.isExamDrill = isExamDrill;
+    }
+
+    function startExamMistakeDrill() {
+      if (!state.exam.lastMissedIds.length) return;
+      initMistakeDrill(state.exam.lastMissedIds, 'Емтихан қателері', true);
+      state.activeTab = 'mistakes';
+      render();
+    }
+
+    function openMistakesTab() {
+      state.activeTab = 'mistakes';
+      if (!state.mistakes.isExamDrill || state.mistakes.queue.length === 0) {
+        initMistakeDrill(Array.from(state.savedMistakes), 'Барлық сақталған қателер', false);
+      }
+      render();
+    }
+
+    function handleMistakeOptionClick(optIdx) {
+      const m = state.mistakes;
+      if (m.checked || m.queue.length === 0) return;
+      const item = m.queue[0];
+
+      if (item.type === 1) {
+        m.selected = [optIdx];
+        m.checked = true;
+        if (isSelectionExactCorrect(item, [optIdx])) {
+          removeMistakeId(item.id);
+          showToast('Қате түзетілді және тізімнен алынды ✓');
+        }
+        render();
+      } else {
+        const pos = m.selected.indexOf(optIdx);
+        if (pos >= 0) m.selected.splice(pos, 1);
+        else m.selected.push(optIdx);
+        render();
+      }
+    }
+
+    function checkMistakeMultiAnswer() {
+      const m = state.mistakes;
+      if (m.checked || m.queue.length === 0) return;
+      if (m.selected.length === 0) {
+        showToast('Алдымен жауап нұсқаларын таңдаңыз');
+        return;
+      }
+      const item = m.queue[0];
+      m.checked = true;
+      if (isSelectionExactCorrect(item, m.selected)) {
+        removeMistakeId(item.id);
+        showToast('Қате түзетілді және тізімнен алынды ✓');
+      }
+      render();
+    }
+
+    function nextMistakeQuestion() {
+      const m = state.mistakes;
+      if (!m.checked || m.queue.length === 0) return;
+      const current = m.queue.shift();
+      const wasCorrect = isSelectionExactCorrect(current, m.selected);
+
+      if (wasCorrect) {
+        m.resolvedCount++;
+      } else {
+        const raw = RAW_QUESTIONS.find(r => r.id === current.id);
+        if (raw) m.queue.push(prepareQuestion(raw, true));
+      }
+      m.selected = [];
+      m.checked = false;
+      render();
+    }
+
+    function requestClearAllMistakes() {
+      showModal({
+        title: 'Қателер тізімін тазалау',
+        message: 'Сақталған барлық қате сұрақтарды тізімнен өшіруді растайсыз ба?',
+        confirmText: 'Тазалау',
+        onConfirm: () => {
+          state.savedMistakes.clear();
+          persistMistakes();
+          state.mistakes.queue = [];
+          state.mistakes.selected = [];
+          state.mistakes.checked = false;
+          state.mistakes.isExamDrill = false;
+          showToast('Қателер тізімі тазаланды');
+          render();
+        }
+      });
+    }
+
+    function renderMistakes() {
+      const m = state.mistakes;
+      if (m.queue.length === 0) {
+        const wasDrilling = m.totalStarted > 0 && m.resolvedCount > 0;
+        return `
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-8 sm:p-12 text-center shadow-sm">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-[#F0FDF4] border border-[#16A34A]/30 flex items-center justify-center text-[#16A34A]">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+              </svg>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#111827] mb-2">
+              ${wasDrilling ? 'Барлық қателер сәтті түзетілді!' : 'Қате кеткен сұрақтар жоқ'}
+            </h2>
+            <p class="text-sm text-[#4B5563] max-w-md mx-auto mb-6">
+              ${wasDrilling
+                ? `Сіз ${m.resolvedCount} сұрақтың барлығына дұрыс жауап бердіңіз.`
+                : 'Дайындық немесе Емтихан режимінде қате жіберген сұрақтарыңыз осында автоматты түрде жиналады.'}
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              ${state.savedMistakes.size > 0 ? `
+                <button type="button" onclick="initMistakeDrill(Array.from(state.savedMistakes), 'Барлық сақталған қателер', false); render();"
+                  class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-[#DC2626] hover:bg-red-700 transition-colors">
+                  Қалған қателер (${state.savedMistakes.size})
+                </button>
+              ` : ''}
+              <button type="button" onclick="switchTab('exam')"
+                class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-[#2563EB] hover:bg-blue-700 transition-colors">
+                Емтиханға өту
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      const item = m.queue[0];
+      const isCorrect = m.checked && isSelectionExactCorrect(item, m.selected);
+
+      return `
+        <div class="space-y-5">
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-[#111827]">
+                Қатемен жұмыс — ${m.queue.length} сұрақ қалды
+              </h2>
+              <p class="text-xs text-[#4B5563] mt-0.5">${escapeHtml(m.sourceLabel)} • Түзетілді: ${m.resolvedCount}</p>
+            </div>
+            <button type="button" onclick="requestClearAllMistakes()"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[#E5E7EB] bg-white text-[#DC2626] hover:bg-[#FEF2F2] transition-colors">
+              Тізімді тазалау
+            </button>
+          </div>
+
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-5 sm:p-7 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-[#FEF2F2] text-[#DC2626] border border-[#DC2626]/30">#${item.id}</span>
+                ${renderModuleBadge(item.module)}
+                ${renderTypeBadge(item.type)}
+              </div>
+              ${item.type > 1 && !m.checked ? `
+                <span class="text-xs font-semibold text-[#4B5563]">
+                  Таңдалды: <strong class="${m.selected.length === item.type ? 'text-[#16A34A]' : 'text-[#2563EB]'}">${m.selected.length} / ${item.type}</strong>
+                </span>
+              ` : ''}
+            </div>
+
+            <h3 class="text-base sm:text-lg font-bold text-[#111827] leading-snug mb-5">
+              ${escapeHtml(item.q)}
+            </h3>
+
+            <div class="space-y-2.5">
+              ${item.options.map((opt, idx) => renderOptionButton({
+                opt,
+                idx,
+                type: item.type,
+                isSelected: m.selected.includes(idx),
+                isChecked: m.checked,
+                onClickAttr: `handleMistakeOptionClick(${idx})`
+              })).join('')}
+            </div>
+
+            ${item.type > 1 && !m.checked ? `
+              <div class="mt-5">
+                <button type="button" onclick="checkMistakeMultiAnswer()"
+                  class="w-full sm:w-auto px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-[#2563EB] hover:bg-blue-700 transition-colors">
+                  Жауапты тексеру
+                </button>
+              </div>
+            ` : ''}
+
+            ${m.checked ? `
+              <div class="mt-5 p-3.5 rounded-xl border text-sm font-semibold ${isCorrect
+                ? 'bg-[#F0FDF4] border-[#16A34A]/40 text-[#16A34A]'
+                : 'bg-[#FEF2F2] border-[#DC2626]/40 text-[#DC2626]'}">
+                ${isCorrect
+                  ? '✓ Дұрыс! Сұрақ қателер тізімінен сәтті алынды.'
+                  : '✕ Қайтадан қате. Бұл сұрақ меңгерілгенше тізім соңында қайта беріледі.'}
+              </div>
+              <div class="mt-5 flex justify-end">
+                <button type="button" onclick="nextMistakeQuestion()"
+                  class="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-[#2563EB] hover:bg-blue-700 transition-colors">
+                  Келесі сұрақ →
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. QUESTION BANK ("СҰРАҚТАР БАЗАСЫ")
+    // =========================================================================
+    function getFilteredBankQuestions() {
+      const b = state.bank;
+      const q = b.search.trim().toLowerCase();
+      return getFilteredRawQuestions(b.filter, b.moduleFilter).filter(item => {
+        if (!q) return true;
+        return item.q.toLowerCase().includes(q)
+          || item.correct.some(v => v.toLowerCase().includes(q))
+          || item.wrong.some(v => v.toLowerCase().includes(q));
+      });
+    }
+
+    function renderBank() {
+      const b = state.bank;
+      const modBase = getByModule(b.moduleFilter);
+      const cAll = modBase.length;
+      const c1 = modBase.filter(q => q.type === 1).length;
+      const c2 = modBase.filter(q => q.type === 2).length;
+      const c3 = modBase.filter(q => q.type === 3).length;
+      const cBm = modBase.filter(q => state.bookmarks.has(q.id)).length;
+
+      const modTabs = [
+        { key: 'all', label: 'Барлық модуль (215)' },
+        { key: '1', label: '1-модуль (124)' },
+        { key: '2', label: '2-модуль (91)' }
+      ];
+
+      const filters = [
+        { key: 'all', label: `Барлығы (${cAll})` },
+        { key: 'type1', label: `1 жауапты (${c1})` },
+        { key: 'type2', label: `2 жауапты (${c2})` },
+        { key: 'type3', label: `3 жауапты (${c3})` },
+        { key: 'bookmarks', label: `Қиын сұрақтар ★ (${cBm})` }
+      ];
+
+      return `
+        <div class="space-y-5">
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-4 sm:p-5 space-y-3.5">
+            <div class="flex flex-wrap gap-2 pb-3 border-b border-[#E5E7EB]">
+              ${modTabs.map(m => `
+                <button type="button" onclick="setBankModule('${m.key}')"
+                  class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition-colors ${b.moduleFilter === m.key
+                    ? 'bg-[#111827] text-white border-[#111827]'
+                    : 'bg-white text-[#4B5563] border-[#E5E7EB] hover:bg-gray-50 hover:text-[#111827]'}">
+                  ${m.label}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+              <div class="relative flex-1">
+                <svg class="w-4 h-4 text-[#4B5563] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                </svg>
+                <input type="text" value="${escapeHtml(b.search)}" oninput="onBankSearch(this.value)"
+                  placeholder="215 сұрақ ішінен іздеу..."
+                  class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E5E7EB] bg-white text-sm text-[#111827] placeholder-[#4B5563] focus:outline-none focus:border-[#2563EB]" />
+              </div>
+              <button type="button" onclick="toggleBankHideAnswers()"
+                class="px-4 py-2.5 rounded-xl text-sm font-semibold border transition-colors shrink-0 ${b.hideAnswers
+                  ? 'bg-[#2563EB] text-white border-[#2563EB]'
+                  : 'bg-white text-[#111827] border-[#E5E7EB] hover:bg-gray-50'}">
+                ${b.hideAnswers ? 'Жауаптарды көрсету' : 'Жауаптарды жасыру'}
+              </button>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              ${filters.map(f => `
+                <button type="button" onclick="setBankFilter('${f.key}')"
+                  class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-colors ${b.filter === f.key
+                    ? 'bg-[#2563EB] text-white border-[#2563EB]'
+                    : 'bg-white text-[#4B5563] border-[#E5E7EB] hover:bg-gray-50'}">
+                  ${f.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div id="bankListContainer" class="space-y-3">
+            ${renderBankCards(getFilteredBankQuestions())}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBankCards(list) {
+      const b = state.bank;
+      if (list.length === 0) {
+        return `<div class="bg-white border border-[#E5E7EB] rounded-2xl p-8 text-center text-sm text-[#4B5563]">Сұрақтар табылмады.</div>`;
+      }
+      return list.map(item => {
+        const isBookmarked = state.bookmarks.has(item.id);
+        const showAns = !b.hideAnswers || b.revealedIds.has(item.id);
+        const allVariants = [
+          ...item.correct.map(t => ({ text: t, isCorrect: true })),
+          ...item.wrong.map(t => ({ text: t, isCorrect: false }))
+        ];
+
+        return `
+          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-5">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-bold text-[#4B5563]">#${item.id}</span>
+                  ${renderModuleBadge(item.module)}
+                  ${renderTypeBadge(item.type)}
+                </div>
+                <h3 class="text-sm sm:text-base font-bold text-[#111827] leading-snug">${escapeHtml(item.q)}</h3>
+              </div>
+              <button type="button" onclick="toggleBookmark(${item.id})" title="Қиын сұраққа сақтау"
+                class="text-lg leading-none px-2.5 py-1 rounded-lg border border-[#E5E7EB] hover:bg-gray-50 transition-colors shrink-0 ${isBookmarked ? 'text-[#D97706]' : 'text-[#4B5563]'}">
+                ${isBookmarked ? '★' : '☆'}
+              </button>
+            </div>
+
+            <div class="space-y-1.5 mt-3">
+              ${allVariants.map((v, i) => {
+                const highlight = showAns && v.isCorrect;
+                return `
+                  <div class="px-3.5 py-2 rounded-xl border text-xs sm:text-sm flex items-center gap-2.5 ${highlight
+                    ? 'bg-[#F0FDF4] border-[#16A34A]/40 text-[#16A34A] font-semibold'
+                    : 'bg-white border-[#E5E7EB] text-[#4B5563]'}">
+                    <span class="font-bold shrink-0">${highlight ? '✓' : LETTERS[i] + '.'}</span>
+                    <span>${escapeHtml(v.text)}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            ${!showAns ? `
+              <div class="mt-3">
+                <button type="button" onclick="revealBankAnswer(${item.id})"
+                  class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[#E5E7EB] bg-white text-[#111827] hover:bg-gray-50 transition-colors">
+                  Дұрыс жауапты көрсету
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setBankModule(m) { state.bank.moduleFilter = m; render(); }
+    function onBankSearch(val) {
+      state.bank.search = val;
+      const el = document.getElementById('bankListContainer');
+      if (el) el.innerHTML = renderBankCards(getFilteredBankQuestions());
+    }
+    function setBankFilter(f) { state.bank.filter = f; render(); }
+    function toggleBankHideAnswers() { state.bank.hideAnswers = !state.bank.hideAnswers; state.bank.revealedIds.clear(); render(); }
+    function revealBankAnswer(id) { state.bank.revealedIds.add(id); render(); }
+
+    // =========================================================================
+    // 10. KEYBOARD SHORTCUTS (1–8, Enter, ArrowLeft, ArrowRight)
+    // =========================================================================
+    document.addEventListener('keydown', (ev) => {
+      if (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA') return;
+      if (!document.getElementById('modalOverlay').classList.contains('hidden')) return;
+
+      const num = parseInt(ev.key, 10);
+      if (num >= 1 && num <= 8) {
+        const optIdx = num - 1;
+        if (state.activeTab === 'practice' && state.practice.queue[state.practice.currentIndex]) {
+          if (optIdx < state.practice.queue[state.practice.currentIndex].options.length) {
+            handlePracticeOptionClick(optIdx);
+          }
+        } else if (state.activeTab === 'exam' && state.exam.phase === 'running' && state.exam.queue[state.exam.currentIndex]) {
+          if (optIdx < state.exam.queue[state.exam.currentIndex].options.length) {
+            handleExamOptionClick(optIdx);
+          }
+        } else if (state.activeTab === 'mistakes' && state.mistakes.queue[0]) {
+          if (optIdx < state.mistakes.queue[0].options.length) {
+            handleMistakeOptionClick(optIdx);
+          }
+        }
+      } else if (ev.key === 'Enter') {
+        if (state.activeTab === 'practice') {
+          const p = state.practice;
+          const item = p.queue[p.currentIndex];
+          if (!item) return;
+          if (item.type > 1 && !p.checked[p.currentIndex]) checkPracticeMultiAnswer();
+          else practiceNext();
+        } else if (state.activeTab === 'exam' && state.exam.phase === 'running') {
+          examNext();
+        } else if (state.activeTab === 'mistakes' && state.mistakes.queue[0]) {
+          const m = state.mistakes;
+          if (m.queue[0].type > 1 && !m.checked) checkMistakeMultiAnswer();
+          else if (m.checked) nextMistakeQuestion();
+        }
+      } else if (ev.key === 'ArrowRight') {
+        if (state.activeTab === 'practice') practiceNext();
+        else if (state.activeTab === 'exam' && state.exam.phase === 'running') examNext();
+        else if (state.activeTab === 'mistakes' && state.mistakes.checked) nextMistakeQuestion();
+      } else if (ev.key === 'ArrowLeft') {
+        if (state.activeTab === 'practice') practicePrev();
+        else if (state.activeTab === 'exam' && state.exam.phase === 'running') examPrev();
+      }
+    });
+
+    // =========================================================================
+    // 11. NAVIGATION & MAIN RENDER
+    // =========================================================================
+    function switchTab(tab) {
+      if (tab === 'mistakes') {
+        openMistakesTab();
+        return;
+      }
+      state.activeTab = tab;
+      render();
+    }
+
+    function updateNavTabs() {
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isActive = btn.dataset.tab === state.activeTab;
+        btn.className = isActive
+          ? 'nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors bg-[#2563EB] text-white'
+          : 'nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors bg-white text-[#4B5563] hover:bg-gray-50 hover:text-[#111827]';
+      });
+    }
+
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function render() {
+      updateNavTabs();
+      updateMistakesBadge();
+      const root = document.getElementById('appRoot');
+      if (state.activeTab === 'practice') root.innerHTML = renderPractice();
+      else if (state.activeTab === 'exam') root.innerHTML = renderExam();
+      else if (state.activeTab === 'mistakes') root.innerHTML = renderMistakes();
+      else root.innerHTML = renderBank();
+    }
+
+    // Initialize
+    initPractice();
+    updateMistakesBadge();
+    render();
+  </script>
+</body>
+</html>
